@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alhurr Intelligent Systems — Home (Light)</title>
+<meta name="description" content="Alhurr Intelligent Systems — AI research, software design and six specialist group companies, from Abu Dhabi.">
+<link rel="icon" type="image/png" href="../assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5FB}
+@keyframes tt-show{from{opacity:0;transform:translateY(24px) scale(.8);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}@keyframes tt-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.totop{animation:tt-show linear both;animation-timeline:scroll(root);animation-range:0px 480px}.totop .rg{animation:tt-ring linear both;animation-timeline:scroll(root)}.totop:hover .tti{transform:translateY(-3px)}.totop:hover{box-shadow:0 16px 40px rgba(98,0,238,.45)!important}
+html{scroll-behavior:smooth}[id]{scroll-margin-top:96px}
+a{color:#6200EE;text-decoration:none}a:hover{color:#3D0099}
+@keyframes lh-fly{0%{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes lh-mq{to{transform:translateX(-50%)}}@keyframes lh-mqr{from{transform:translateX(-50%)}to{transform:none}}
+@keyframes lh-rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes lh-mask{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes lh-fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes lh-tw{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes lh-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.lw{display:inline-block;animation:lh-rise 1s cubic-bezier(.2,.8,.2,1) both}
+@supports (animation-timeline:view()){.rv{animation:lh-rise linear both;animation-timeline:view();animation-range:entry 0% entry 200px}.arch{animation:lh-mask linear both;animation-timeline:view();animation-range:entry 0% entry 320px}.fill{transform-origin:top;animation:lh-fill linear both;animation-timeline:view();animation-range:entry 30% exit 40%}.stack{animation:lh-rise linear both;animation-timeline:view();animation-range:entry 0% entry 200px}}
+.caps:not(:hover) .cap:first-child,.cap:hover{flex-grow:4.2!important;background:#0F153B!important;color:#fff!important;box-shadow:0 30px 60px rgba(15,21,59,.25)!important}
+.cap{transition:flex-grow .7s cubic-bezier(.2,.8,.2,1),background .5s,color .5s,box-shadow .5s}.cap .vt{transition:opacity .3s}.cap .hz,.cap .wm{opacity:0;transform:translateY(18px);transition:opacity .45s .18s,transform .6s .18s cubic-bezier(.2,.8,.2,1)}.ci{transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.caps:not(:hover) .cap:first-child .vt,.cap:hover .vt{opacity:0}.caps:not(:hover) .cap:first-child .hz,.cap:hover .hz,.caps:not(:hover) .cap:first-child .wm,.cap:hover .wm{opacity:1;transform:none}.caps:not(:hover) .cap:first-child .ci,.cap:hover .ci{background:#04DAC6!important;color:#0F153B!important;transform:rotate(-8deg) scale(1.08)}.caps:not(:hover) .cap:first-child .cn,.cap:hover .cn{color:#04DAC6!important}
+.chip{transition:all .35s}.chip:hover{background:#6200EE!important;color:#fff!important;border-color:#6200EE!important}
+.btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(98,0,238,.32)}
+.sol{transition:transform .3s}.sol:hover{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:820px){.nav-links{display:none!important}.h1{font-size:46px!important}.h2{font-size:34px!important}.caps{flex-direction:column!important;height:auto!important}.cap{flex:none!important;background:#0F153B!important;color:#fff!important}.cap .vt,.cap .wm{display:none}.cap .hz{opacity:1!important;transform:none!important;position:static!important;width:auto!important;margin-top:18px}.cap .bx{flex:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-tpl">
+<div style="font-family:'Alexandria',system-ui,sans-serif;color:#0F153B;background:#F6F5FB;overflow:clip">
+
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:30;background:rgba(246,245,251,.8);backdrop-filter:blur(14px);border-bottom:1px solid rgba(15,21,59,.08)">
+<nav style="max-width:1240px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+<a href="#top" aria-label="Alhurr Intelligent Systems home" style="display:flex"><img src="../assets/logo-light.png" alt="Alhurr Intelligent Systems" style="height:42px;width:auto"></a>
+<div class="nav-links" style="display:flex;gap:34px;font-size:15px">
+<a href="#about" style="color:#0F153B">About</a>
+<a href="#capabilities" style="color:#0F153B">Capabilities</a>
+<a href="#group" style="color:#0F153B">Group</a>
+<a href="#how" style="color:#0F153B">Approach</a>
+<a href="#leadership" style="color:#0F153B">Leadership</a>
+</div>
+<a class="btn" href="#contact" style="background:#0F153B;color:#fff;padding:13px 24px;border-radius:14px;font-weight:500;font-size:15px;min-height:44px;box-sizing:border-box;display:flex;align-items:center">Start a project</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" style="position:relative;padding:90px 28px 0;text-align:center">
+<p class="lw" style="animation-delay:.05s;margin:0;font-size:24px;color:#6200EE;font-weight:400" dir="rtl" lang="ar">الحر للأنظمة الذكية</p>
+<h1 class="h1" style="margin:18px auto 0;max-width:1100px;font-size:96px;line-height:.98;font-weight:800;letter-spacing:-.03em">
+<span class="lw" style="animation-delay:.15s">Vision</span> <span class="lw" style="animation-delay:.25s">of</span> <span class="lw" style="animation-delay:.35s">a</span> <span class="lw" style="animation-delay:.45s;color:#6200EE">falcon.</span><br>
+<span class="lw" style="animation-delay:.6s">Speed</span> <span class="lw" style="animation-delay:.7s">of</span> <span class="lw" style="animation-delay:.8s;position:relative">AI.<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" style="position:absolute;right:-34px;top:4px;animation:lh-tw 2.6s infinite"><path d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0Z" fill="#04DAC6"></path></svg></span>
+</h1>
+<p class="lw" style="animation-delay:.95s;margin:28px auto 0;max-width:640px;font-size:19px;line-height:1.7;font-weight:300;color:#4A5079">From Abu Dhabi, Alhurr Intelligent Systems researches, designs and delivers AI and software, backed by a group of specialist technology companies.</p>
+<div class="lw" style="animation-delay:1.1s;margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+<a class="btn" href="#capabilities" style="background:#6200EE;color:#fff;padding:16px 30px;border-radius:14px;font-weight:500;min-height:44px;box-sizing:border-box">Our capabilities</a>
+<a class="btn" href="#group" style="background:#fff;color:#0F153B;padding:16px 30px;border-radius:14px;font-weight:500;border:1px solid rgba(15,21,59,.15);min-height:44px;box-sizing:border-box">Group companies</a>
+</div>
+<div style="position:relative;max-width:1400px;height:420px;margin:30px auto 0">
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+<img src="../assets/mark.png" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;width:76px;offset-path:path('M -80 300 C 220 120, 420 360, 700 170 S 1150 60, 1480 150');offset-rotate:0deg;animation:lh-fly 13s cubic-bezier(.45,.05,.55,.95) infinite;filter:drop-shadow(0 14px 18px rgba(98,0,238,.35))">
+</div>
+</section>
+
+<!-- DOUBLE MARQUEE -->
+<div aria-hidden="true" style="background:#0F153B;color:#fff;padding:26px 0;display:grid;gap:14px;overflow:hidden;transform:rotate(-1.5deg) scale(1.03);margin-top:-10px">
+<div style="display:flex;width:max-content;animation:lh-mq 40s linear infinite">
+<sc-for list="{{ mqA }}" as="m" hint-placeholder-count="10"><span style="padding:0 22px;font-size:26px;font-weight:700;white-space:nowrap">{{ m }} <span style="color:#04DAC6">✦</span></span></sc-for>
+</div>
+<div style="display:flex;width:max-content;animation:lh-mqr 46s linear infinite">
+<sc-for list="{{ mqB }}" as="m" hint-placeholder-count="10"><span style="padding:0 22px;font-size:26px;font-weight:200;white-space:nowrap;color:#B9BCE0">{{ m }} <span style="color:#8B4DFF">✦</span></span></sc-for>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="padding:130px 28px 110px">
+<div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
+<h2 class="h2 rv" style="margin:0;font-size:54px;line-height:1.08;font-weight:700">We see the whole picture — and the <span style="color:#6200EE">detail</span> that changes it.</h2>
+<div class="rv">
+<p style="margin:0;font-size:19px;line-height:1.75;font-weight:300;color:#4A5079">Named after the falcon — Al Hurr — we bring the same precision to every challenge. Alhurr is licensed in Abu Dhabi for two activities, and builds on the specialist companies of its group.</p>
+<div style="margin-top:34px;display:grid;gap:14px">
+<div style="display:flex;gap:18px;align-items:center;padding:22px 24px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(15,21,59,.06)"><span style="flex:none;width:46px;height:46px;border-radius:12px;background:#6200EE;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">1</span><span style="font-size:18px;font-weight:500">Innovation &amp; AI Research &amp; Consultancies</span></div>
+<div style="display:flex;gap:18px;align-items:center;padding:22px 24px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(15,21,59,.06)"><span style="flex:none;width:46px;height:46px;border-radius:12px;background:#04DAC6;color:#0F153B;display:flex;align-items:center;justify-content:center;font-weight:700">2</span><span style="font-size:18px;font-weight:500">Computer Systems &amp; Software Designing</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CAPABILITIES: expanding panels -->
+<section id="capabilities" style="padding:0 28px 120px">
+<div style="max-width:1240px;margin:0 auto">
+<div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px">
+<div><p style="margin:0 0 14px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#6200EE;font-weight:500">Capabilities</p><h2 class="h2" style="margin:0;font-size:54px;line-height:1.08;font-weight:700">Hover to unfold</h2></div>
+<p style="margin:0;max-width:380px;color:#4A5079;font-weight:300;line-height:1.7">Eight disciplines that combine into one intelligent system for your organisation.</p>
+</div>
+<div class="caps rv" style="display:flex;gap:12px;height:460px">
+<sc-for list="{{ caps }}" as="c" hint-placeholder-count="8">
+<div class="cap" style="position:relative;flex:1 1 0;min-width:0;background:#fff;color:#0F153B;border-radius:26px;padding:24px 20px;overflow:hidden;box-shadow:0 10px 30px rgba(15,21,59,.06);cursor:default;display:flex;flex-direction:column">
+<svg class="wm" aria-hidden="true" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="rgba(4,218,198,.16)" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:-36px;top:-36px"><path d="{{ c.p }}"></path></svg>
+<span class="cn" style="position:relative;font-size:14px;font-weight:700;color:#6200EE;letter-spacing:.06em">{{ c.n }}</span>
+<div class="ci" style="position:relative;margin-top:14px;width:50px;height:50px;border-radius:15px;background:#F0E8FF;color:#6200EE;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.p }}"></path></svg></div>
+<div class="bx" style="position:relative;flex:1;min-height:0">
+<h3 class="vt" style="position:absolute;left:4px;bottom:0;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:20px;font-weight:600;line-height:1.1;white-space:nowrap">{{ c.t }}</h3>
+<div class="hz" style="position:absolute;left:0;bottom:0;width:340px">
+<h3 style="margin:0;font-size:28px;font-weight:700;line-height:1.15">{{ c.t }}</h3>
+<p style="margin:12px 0 0;font-size:15.5px;line-height:1.65;font-weight:300;color:#C9CCE4">{{ c.d }}</p>
+<p style="margin:18px 0 0;font-size:13px;font-weight:600;color:#04DAC6;letter-spacing:.08em">{{ c.n }} / 08</p>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- GROUP: sticky stacking cards -->
+<section id="group" style="padding:110px 28px 40px;background:#FFFFFF">
+<div style="max-width:1240px;margin:0 auto">
+<div class="rv" style="text-align:center;max-width:760px;margin:0 auto 60px"><p style="margin:0 0 14px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#6200EE;font-weight:500">Group companies</p>
+<h2 class="h2" style="margin:0;font-size:54px;line-height:1.08;font-weight:700">Six companies. One flight path.</h2>
+<p style="margin:18px 0 0;color:#4A5079;font-weight:300;line-height:1.7">Scroll through the specialists Alhurr brings to every engagement.</p></div>
+<sc-for list="{{ cos }}" as="c" hint-placeholder-count="4">
+<article class="stack" style="position:sticky;top:{{ c.top }};margin-bottom:40px;border-radius:32px;padding:44px;background:{{ c.bg }};color:{{ c.fg }};box-shadow:0 -10px 50px rgba(15,21,59,.12);min-height:460px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start">
+<div style="max-width:620px"><p style="margin:0;font-size:14px;letter-spacing:.16em;text-transform:uppercase;opacity:.75">{{ c.idx }} · {{ c.focus }}</p><h3 style="margin:10px 0 0;font-size:48px;font-weight:800;letter-spacing:-.02em">{{ c.name }}</h3><p style="margin:14px 0 0;font-size:17px;line-height:1.65;font-weight:300;opacity:.85">{{ c.about }}</p></div>
+</div>
+<div style="margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px">
+<sc-for list="{{ c.groups }}" as="g" hint-placeholder-count="3">
+<div><p style="margin:0 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.7">{{ g.h }}</p>
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4"><p class="sol" style="margin:0;padding:7px 0;font-size:15px;line-height:1.4;border-top:1px solid {{ c.line }}">{{ it }}</p></sc-for>
+</div>
+</sc-for>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- INDUSTRIES chips -->
+<section style="padding:80px 28px 110px;background:#FFFFFF">
+<div class="rv" style="max-width:1000px;margin:0 auto;text-align:center">
+<h2 class="h2" style="margin:0 0 36px;font-size:40px;font-weight:700">Industries in our flight path</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+<sc-for list="{{ industries }}" as="i" hint-placeholder-count="14"><span class="chip" style="padding:12px 22px;border-radius:12px;border:1px solid rgba(15,21,59,.15);background:#F6F5FB;font-size:16px;color:#0F153B">{{ i }}</span></sc-for>
+</div>
+</div>
+</section>
+
+<!-- APPROACH: vertical timeline -->
+<section id="how" style="padding:120px 28px">
+<div style="max-width:900px;margin:0 auto">
+<div class="rv" style="text-align:center;margin-bottom:64px"><p style="margin:0 0 14px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#6200EE;font-weight:500">Our approach</p><h2 class="h2" style="margin:0;font-size:54px;line-height:1.08;font-weight:700">How an idea takes flight</h2></div>
+<div style="position:relative;padding-left:64px">
+<div aria-hidden="true" style="position:absolute;left:23px;top:0;bottom:0;width:3px;background:rgba(98,0,238,.12);border-radius:3px"><div class="fill" style="width:100%;height:100%;background:linear-gradient(#6200EE,#04DAC6);border-radius:3px"></div></div>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+<div class="rv" style="position:relative;padding:0 0 46px">
+<span style="position:absolute;left:-58px;top:0;width:38px;height:38px;border-radius:50%;background:#fff;border:3px solid #6200EE;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#6200EE;box-sizing:border-box">{{ s.n }}</span>
+<h3 style="margin:2px 0 0;font-size:26px;font-weight:700">{{ s.t }}</h3>
+<p style="margin:8px 0 0;font-size:17px;line-height:1.65;font-weight:300;color:#4A5079">{{ s.d }}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- LEADERSHIP: arch portrait -->
+<section id="leadership" style="padding:40px 28px 120px">
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:64px;align-items:center">
+<div style="position:relative;max-width:400px;width:100%;margin:0 auto">
+<div aria-hidden="true" style="position:absolute;inset:18px -18px -18px 18px;border-radius:200px 200px 24px 24px;background:#04DAC6"></div>
+<div class="arch" style="position:relative;aspect-ratio:4/5;border-radius:200px 200px 24px 24px;overflow:hidden;background:#E7E4F4"><img src="../assets/founder.jpg" alt="Abdulla Abdulla, Founder of Alhurr Intelligent Systems" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%"></div>
+<img src="../assets/mark.png" alt="" aria-hidden="true" style="position:absolute;right:-26px;top:-20px;width:86px;animation:lh-bob 4s ease-in-out infinite"></div>
+<div class="rv">
+<p style="margin:0 0 14px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#6200EE;font-weight:500">Leadership</p>
+<h2 class="h2" style="margin:0;font-size:50px;line-height:1.08;font-weight:700">Abdulla Abdulla</h2>
+<p style="margin:10px 0 0;font-size:18px;color:#4A5079">Founder &amp; Owner</p>
+<p style="margin:30px 0 0;font-size:24px;line-height:1.55;font-weight:300">“[FOUNDER'S MESSAGE — a short statement on Alhurr's vision for the UAE]”</p>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="contact" style="padding:0 28px 100px">
+<div class="rv" style="max-width:1240px;margin:0 auto;border-radius:36px;background:#6200EE;color:#fff;padding:80px 48px;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:36px;flex-wrap:wrap">
+<svg aria-hidden="true" width="180" height="180" viewBox="0 0 24 24" style="position:absolute;right:30%;top:-50px;opacity:.18;animation:lh-tw 6s infinite"><path d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0Z" fill="#04DAC6"></path></svg>
+<div style="position:relative;max-width:620px"><h2 class="h2" style="margin:0;font-size:54px;line-height:1.05;font-weight:800">Let's build what's next for the UAE.</h2><p style="margin:16px 0 0;font-size:18px;font-weight:300;line-height:1.7;color:#E6DCFF">Share your challenge and we'll assemble the right team from across the Alhurr group.</p></div>
+</div>
+</section>
+
+<footer style="padding:36px 28px;border-top:1px solid rgba(15,21,59,.1)">
+<div style="max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+<img src="../assets/logo-light.png" alt="Alhurr Intelligent Systems" style="height:34px;width:auto">
+<p style="margin:0;font-size:14px;color:#4A5079">Abu Dhabi, United Arab Emirates · © 2026 Alhurr Intelligent Systems</p>
+</div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top" style="position:fixed;right:24px;bottom:24px;z-index:60;width:56px;height:56px;border-radius:50%;background:#0F153B;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(15,21,59,.3);transition:box-shadow .3s"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="28" cy="28" r="25" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"></circle><circle class="rg" cx="28" cy="28" r="25" fill="none" stroke="#04DAC6" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-linecap="round"></circle></svg><svg class="tti" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:relative;transition:transform .3s"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></a>
+</div>
+</template>
+<script src="../vendor/preact.min.js"></script>
+<script src="../dc-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.onNavClick = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      const el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      e.preventDefault();
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hdr = document.querySelector('header');
+      const offset = (hdr ? Math.max(0, hdr.getBoundingClientRect().bottom) : 80) + 20;
+      let sc = el.parentElement;
+      while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+      const behavior = reduce ? 'auto' : 'smooth';
+      if (sc && sc !== document.body) {
+        sc.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - offset), behavior });
+      } else {
+        const root = document.scrollingElement || document.documentElement;
+        const top = id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + root.scrollTop - offset);
+        window.scrollTo({ top, behavior });
+      }
+    };
+    document.addEventListener('click', this.onNavClick);
+  }
+  constructor(props) {
+    super(props);
+    this.setCanvas = (el) => {
+      if (el && !this.cv) { this.cv = el; this.startDunes(); }
+      else if (!el && this.cv) { this.stopDunes(); this.cv = null; }
+    };
+  }
+  componentWillUnmount() { document.removeEventListener('click', this.onNavClick); this.stopDunes(); }
+  stopDunes() { cancelAnimationFrame(this.raf); if (this.onMove) window.removeEventListener('pointermove', this.onMove); }
+  startDunes() {
+    const cv = this.cv, ctx = cv.getContext('2d');
+    const COLS = 96, ROWS = 30;
+    let mx = 0.5, my = 0.5, tmx = 0.5, tmy = 0.5, hover = 0, thover = 0;
+    this.onMove = (e) => {
+      const b = cv.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      if (x >= 0 && x <= 1 && y >= 0 && y <= 1) { tmx = x; tmy = y; thover = 1; } else { thover = 0; }
+    };
+    window.addEventListener('pointermove', this.onMove);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frame = (t) => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+      if (!w || !h) { this.raf = requestAnimationFrame(frame); return; }
+      if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06; hover += (thover - hover) * 0.05;
+      const T = reduce ? 0 : t * 0.001;
+      for (let r = 0; r < ROWS; r++) {
+        const zn = r / (ROWS - 1);
+        const depth = 0.25 + zn * 0.75;
+        for (let c = 0; c < COLS; c++) {
+          const xn = c / (COLS - 1);
+          let hgt = Math.sin(xn * 7 + T * 0.9 + zn * 2.2) * 0.55 + Math.sin(xn * 13 - T * 0.6 + zn * 5) * 0.22 + Math.cos(zn * 6 + T * 0.5) * 0.25;
+          const sx = xn * w, sy0 = h * (0.12 + zn * 0.78);
+          const dx = (sx / w - mx) * 2.2, dy = (sy0 / h - my) * 1.4, dist = Math.sqrt(dx * dx + dy * dy);
+          hgt += hover * Math.cos(dist * 10 - T * 4) * Math.exp(-dist * 3.2) * 1.2;
+          const amp = 26 * depth;
+          const x = w / 2 + (sx - w / 2) * (0.62 + depth * 0.5);
+          const y = sy0 - hgt * amp;
+          const s = 1 + depth * 2.4;
+          const mix = zn;
+          const rC = Math.round(98 + (4 - 98) * mix), gC = Math.round(0 + (180 - 0) * mix), bC = Math.round(238 + (170 - 238) * mix);
+          ctx.fillStyle = 'rgba(' + rC + ',' + gC + ',' + bC + ',' + (0.18 + depth * 0.62).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(x, y, s / 2, 0, 6.283); ctx.fill();
+        }
+      }
+      if (!reduce) this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+  renderVals() {
+    const caps = [
+      ['01', 'AI & Machine Learning', 'Models that predict, classify and recommend — trained on your data, deployed where decisions happen.', 'M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 4 8a3 3 0 0 0 0 6 3 3 0 0 0 3 4 3 3 0 0 0 5 1V5zM12 5a3 3 0 0 1 5.6-1.5A3 3 0 0 1 20 8a3 3 0 0 1 0 6 3 3 0 0 1-3 4 3 3 0 0 1-5 1'],
+      ['02', 'Computer Vision', 'Cameras that understand safety, traffic, crowds, assets and defects in real time.', 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+      ['03', 'Digital Twins', 'Live virtual replicas of stadiums, airports and cities to simulate before you act.', 'M12 2l9 5v10l-9 5-9-5V7l9-5zM12 12l9-5M12 12v10M12 12L3 7'],
+      ['04', 'IoT & Edge Computing', 'Connected sensors and machine-to-machine systems processing data at the source.', 'M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4'],
+      ['05', 'Advanced Analytics', 'Command centres and decision intelligence that turn data into one clear view.', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
+      ['06', 'Geospatial Engineering', 'Location intelligence for fleets, farms, infrastructure and urban planning.', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
+      ['07', 'Cloud, Payments & Blockchain', 'Cloud-native platforms, automatic payments and blockchain-grade trust.', 'M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7z'],
+      ['08', 'Software & Experience Design', 'End-to-end products designed around the people who use them every day.', 'M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14']
+    ].map((c) => ({ n: c[0], t: c[1], d: c[2], p: c[3] }));
+    const A = ['Artificial Intelligence', 'Computer Vision', 'Digital Twins', 'Smart Stadiums', 'Intelligent Mobility', 'Aviation AI'];
+    const B = ['Sports', 'Airports', 'Smart Cities', 'Payments', 'Agriculture', 'Utilities', 'Logistics', 'Ports', 'Energy', 'Defence'];
+    const themes = [
+      { bg: '#0F153B', fg: '#FFFFFF', line: 'rgba(255,255,255,.14)' },
+      { bg: '#6200EE', fg: '#FFFFFF', line: 'rgba(255,255,255,.22)' },
+      { bg: '#04DAC6', fg: '#0F153B', line: 'rgba(15,21,59,.18)' },
+      { bg: '#EDEAF8', fg: '#0F153B', line: 'rgba(15,21,59,.14)' },
+      { bg: '#1F5BFF', fg: '#FFFFFF', line: 'rgba(255,255,255,.22)' },
+      { bg: '#3D0099', fg: '#FFFFFF', line: 'rgba(255,255,255,.2)' }
+    ];
+    const companies = [
+      { name: 'Amnex', focus: 'Mobility · Smart city · Agriculture · Logistics', site: 'amnex.com', url: 'https://www.amnex.com/',
+        about: 'Products designed with precision and purpose to solve real-world problems across transport, cities, farms and supply chains.',
+        groups: [
+          { h: 'Mobility', items: ['Locomate — AVLS, DMS, PIS, P&S, IMS', 'Syncnex · Rapidgo', 'XUP · Elbtros'] },
+          { h: 'Smart city', items: ['Outline · Spectator', 'IION · Ecokeeper', 'Spotlock'] },
+          { h: 'Agriculture', items: ['Agrogate · Agrogate Finance', 'Croptrack · Farmlive', 'Recloud'] },
+          { h: 'Resource & logistics', items: ['Nirikshak · Eargo · Veintex', 'Trackous · Portvein', 'Samarth · Dairynex'] }
+        ] },
+      { name: 'ImmensysTech', focus: 'Industrial-grade hardware', site: 'immensystech.com', url: '',
+        about: 'Engineered for real-world impact: industrial-grade devices for utilities, mobility, edge intelligence, urban infrastructure and customer interaction, built for places where operations never stop.',
+        groups: [
+          { h: 'Utilities & edge', items: ['AstroNode', 'PrismEdge', 'VertexNode'] },
+          { h: 'Mobility & urban', items: ['VoyageEdge', 'VoyagePulse', 'RayLink', 'NovaControl'] },
+          { h: 'Customer interaction', items: ['AuraBox'] }
+        ] },
+      { name: 'Kridanex', focus: 'Sports intelligence', site: 'kridanex.com', url: 'https://www.kridanex.com/',
+        about: 'The system behind sporting greatness — helping nations discover talent, develop champions, manage sports infrastructure and deliver world-class events.',
+        groups: [
+          { h: 'Athletes & performance', items: ['Athlete Intelligence Platform', 'Sports Assessment & Analytics', 'Sporting Events & Fitness Competitions', 'Games Management System'] },
+          { h: 'Venues & operations', items: ['Smart Stadium Solutions', 'Stadium Digital Twin', 'Command & Control Centre', 'Asset & Academy Management System'] },
+          { h: 'People & governance', items: ['Volunteer Management System', 'Governance, Financial & Administration System'] }
+        ] },
+      { name: 'MaxSapient', focus: 'Aviation & manufacturing AI', site: 'maxsapient.com', url: 'https://maxsapient.com/',
+        about: 'AI that operates, not just advises — live computer vision, digital twins and prediction engines for airports and cargo.',
+        groups: [
+          { h: 'Airside & cargo', items: ['AeroTurn 360', 'ULD-IMS', 'CBOS'] },
+          { h: 'Airport operations', items: ['CurbFlow AI', 'Total Airport Management', 'AODB'] }
+        ] },
+      { name: 'Metafusion', focus: 'Vision AI', site: 'nextmetalabs.com', url: 'https://nextmetalabs.com/',
+        about: 'Home of fuseNETS, where vision models are researched, built and deployed across transport, cities, buildings and industry.',
+        groups: [
+          { h: 'Transportation', items: ['Highways (ITMS)', 'Metro & Railways', 'Aviation · Ports'] },
+          { h: 'Cities & buildings', items: ['Smart & Safe City', 'Intelligent Traffic', 'Banking · Campuses · Retail', 'IT Parks · Healthcare · Prisons'] },
+          { h: 'Infrastructure & Industry 4.0', items: ['Defence · Power & Energy · Mining', 'Connected Manufacturing', 'Warehouse & Logistics'] }
+        ] },
+      { name: 'AndPayments', focus: 'Payments & fintech', site: 'andpayments.com', url: '',
+        about: 'Connecting every payment possibility: payment instruments, infrastructure, intelligence and compliance solutions that help businesses build, connect and scale financial products.',
+        groups: [
+          { h: 'Payment products', items: ['PPI · AndBite', 'AndBiz · AndPay'] },
+          { h: 'Intelligence & compliance', items: ['APAAR', 'AndGRC'] }
+        ] }
+    ];
+    const cos = companies.map((c, i) => ({ ...c, ...themes[i], idx: '0' + (i + 1), top: (96 + i * 26) + 'px' }));
+    const steps = [
+      ['01', 'Discover', 'We study the problem, the data and the people behind it — and define what success looks like.'],
+      ['02', 'Design', 'We architect the system and the experience together, around real operational outcomes.'],
+      ['03', 'Build', 'The right group company and technology stack engineer the solution with you.'],
+      ['04', 'Deploy', 'We integrate, secure and launch across your operations, venues or networks.'],
+      ['05', 'Evolve', 'Models keep learning, and we keep improving the intelligence after go-live.']
+    ].map((s) => ({ n: s[0], t: s[1], d: s[2] }));
+    return {
+      setCanvas: this.setCanvas, caps, cos, steps,
+      mqA: A.concat(A, A, A), mqB: B.concat(B, B, B),
+      industries: ['Payments & Fintech', 'Utilities', 'EV Charging', 'Street Lighting', 'Sports & Federations', 'Stadiums & Venues', 'Aviation & Airports', 'Air Cargo', 'Public Transport', 'Highways & Traffic', 'Metro & Railways', 'Ports', 'Smart & Safe City', 'Agriculture', 'Dairy & Food Supply', 'Logistics', 'Power & Energy', 'Defence', 'Healthcare', 'Banking', 'Manufacturing', 'Mining']
+    };
+  }
+}
+
+DCRuntime.mount(Component, {});
+</script>
+</body>
+</html>

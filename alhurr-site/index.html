@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alhurr Intelligent Systems — Website design options</title>
+<meta name="description" content="Seven website design options for Alhurr Intelligent Systems.">
+<link rel="icon" type="image/png" href="./assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Alexandria',system-ui,sans-serif;background:#0F153B;color:#fff}
+a{color:inherit;text-decoration:none}
+header{max-width:1240px;margin:0 auto;padding:28px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero{max-width:1240px;margin:0 auto;padding:40px 24px 30px}
+.hero p.k{margin:0 0 14px;color:#04DAC6;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.hero h1{margin:0;font-size:clamp(38px,6vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.03em}
+.hero h1 span{color:#04DAC6}
+.hero p.s{margin:18px 0 0;max-width:620px;color:#C9CCE4;font-weight:300;font-size:18px;line-height:1.7}
+.grid{max-width:1240px;margin:0 auto;padding:30px 24px 90px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:22px}
+.card{display:block;border-radius:24px;overflow:hidden;background:#151C4A;border:1px solid rgba(255,255,255,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s;animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}.card:nth-child(6){animation-delay:.3s}.card:nth-child(7){animation-delay:.36s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.4);border-color:var(--c2)}
+.shot{aspect-ratio:16/10;overflow:hidden;background:var(--c1)}.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.card:hover .shot img{transform:scale(1.05)}
+.meta{display:flex;gap:16px;align-items:flex-start;padding:20px 22px 24px}
+.num{font-size:13px;font-weight:700;color:#04DAC6;padding-top:6px}
+.meta h2{margin:0;font-size:22px;font-weight:600}.meta p{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:#AEB3D6;font-weight:300}
+.go{margin-left:auto;width:40px;height:40px;flex:none;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:all .4s}.card:hover .go{background:#04DAC6;color:#0F153B;transform:rotate(45deg)}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:26px 24px;text-align:center;color:#9AA0C8;font-size:14px}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><img src="./assets/logo-dark.png" alt="Alhurr Intelligent Systems" height="40" style="height:40px;width:auto"><span style="color:#9AA0C8;font-size:14px">Website design options</span></header>
+<section class="hero"><p class="k">Abu Dhabi · United Arab Emirates</p><h1>Seven ways to <span>take flight.</span></h1><p class="s">Seven homepage designs for Alhurr Intelligent Systems and its six group companies. Open any option to see its full animated page.</p></section>
+<main class="grid">
+<a class="card" href="./dark/" style="--c1:#0F153B;--c2:#6200EE">
+<div class="shot"><img src="./assets/previews/dark.jpg" alt="Preview of the Dark design" loading="lazy" width="960" height="600"></div>
+<div class="meta"><span class="num">01</span><div><h2>Dark</h2><p>Midnight navy with a 3D point-globe hero, orbit ring and company tabs.</p></div><span class="go" aria-hidden="true">↗</span></div>
+</a>
+<a class="card" href="./light/" style="--c1:#F6F5FB;--c2:#6200EE">
+<div class="shot"><img src="./assets/previews/light.jpg" alt="Preview of the Light design" loading="lazy" width="960" height="600"></div>
+<div class="meta"><span class="num">02</span><div><h2>Light</h2><p>Lavender-white with rolling 3D dunes, unfolding capability panels and stacking company cards.</p></div><span class="go" aria-hidden="true">↗</span></div>
+</a>
+<a class="card" href="./aqua/" style="--c1:#04DAC6;--c2:#0F153B">
+<div class="shot"><img src="./assets/previews/aqua.jpg" alt="Preview of the Aqua design" loading="lazy" width="960" height="600"></div>
+<div class="meta"><span class="num">03</span><div><h2>Aqua</h2><p>Gulf Aqua hero with a live 3D company network, flip cards and expanding rows.</p></div><span class="go" aria-hidden="true">↗</span></div>
+</a>
+<a class="card" href="./showcase/" style="--c1:#6200EE;--c2:#04DAC6">
+<div class="shot"><img src="./assets/previews/showcase.jpg" alt="Preview of the Showcase design" loading="lazy" width="960" height="600"></div>
+<div class="meta"><span class="num">04</span><div><h2>Showcase</h2><p>Electric Violet with a 3D cube, full solutions explorer and 3D layer stack.</p></div><span class="go" aria-hidden="true">↗</span></div>
+</a>
+<a class="card" href="./studio/" style="--c1:#F3F2F8;--c2:#6200EE">
+<div class="shot"><img src="./assets/previews/studio.jpg" alt="Preview of the Studio design" loading="lazy" width="960" height="600"></div>
+<div class="meta"><span class="num">05</span><div><h2>Studio</h2><p>Product-launch bento with a carved 3D falcon and live mini-animations per capability.</p></div><span class="go" aria-hidden="true">↗</span></div>
+</a>
+<a class="card" href="./vibrant/" style="--c1:#0B0F2E;--c2:#04DAC6">
+<div class="shot"><img src="./assets/previews/vibrant.jpg" alt="Preview of the Vibrant design" loading="lazy" width="960" height="600"></div>
+<div class="meta"><span class="num">06</span><div><h2>Vibrant</h2><p>Particle falcon that morphs into globe, ring and wave, with a 3D coverflow carousel.</p></div><span class="go" aria-hidden="true">↗</span></div>
+</a>
+<a class="card" href="./lively/" style="--c1:#FFFFFF;--c2:#6200EE">
+<div class="shot"><img src="./assets/previews/lively.jpg" alt="Preview of the Lively design" loading="lazy" width="960" height="600"></div>
+<div class="meta"><span class="num">07</span><div><h2>Lively</h2><p>Bright and playful: 3D ribbons, glossy orbs, orbiting sector planets.</p></div><span class="go" aria-hidden="true">↗</span></div>
+</a>
+</main>
+<footer>© 2026 Alhurr Intelligent Systems · Abu Dhabi, United Arab Emirates</footer>
+</body>
+</html>

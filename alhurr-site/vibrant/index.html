@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alhurr Intelligent Systems — Vibrant</title>
+<meta name="description" content="Alhurr Intelligent Systems — AI research, software design and six specialist group companies, from Abu Dhabi.">
+<link rel="icon" type="image/png" href="../assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0F2E}
+@keyframes tt-show{from{opacity:0;transform:translateY(24px) scale(.8);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}@keyframes tt-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.totop{animation:tt-show linear both;animation-timeline:scroll(root);animation-range:0px 480px}.totop .rg{animation:tt-ring linear both;animation-timeline:scroll(root)}.totop:hover .tti{transform:translateY(-3px)}.totop:hover{box-shadow:0 16px 40px rgba(98,0,238,.45)!important}
+html{scroll-behavior:smooth}[id]{scroll-margin-top:96px}
+a{color:#04DAC6;text-decoration:none}a:hover{color:#7DF3E6}
+@keyframes v-blob{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(80px,-60px) scale(1.15)}66%{transform:translate(-60px,50px) scale(.9)}}@keyframes v-mq{to{transform:translateX(-50%)}}@keyframes v-mqr{from{transform:translateX(-50%)}to{transform:none}}
+@keyframes v-up{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}@keyframes v-grad{to{background-position:200% 50%}}@keyframes v-bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes v-morph{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%}33%{border-radius:61% 39% 35% 65%/58% 62% 38% 42%}66%{border-radius:38% 62% 52% 48%/36% 52% 48% 64%}}@keyframes v-spin{to{transform:rotate(360deg)}}
+@keyframes v-cf{0%{transform:perspective(1000px) rotateY(38deg) scale(.86);opacity:.5}50%{transform:none;opacity:1}100%{transform:perspective(1000px) rotateY(-38deg) scale(.86);opacity:.5}}
+@keyframes v-flat{from{transform:rotateX(50deg) rotateZ(-10deg) scale(.86)}to{transform:none}}@keyframes v-tw{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+.vw{display:inline-block;animation:v-up 1s cubic-bezier(.2,.8,.2,1) both}
+@supports (animation-timeline:view()){.rv{animation:v-up linear both;animation-timeline:view();animation-range:entry 0% entry 200px}.plane{animation:v-flat linear both;animation-timeline:view();animation-range:entry 0% entry 420px}}
+@supports (animation-timeline:view(inline)){.cfc{animation:v-cf linear both;animation-timeline:view(inline)}}
+.car{scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.chipv{transition:transform .35s,background .35s,color .35s}.chipv:hover{transform:translateY(-4px) scale(1.03);background:#fff!important;color:#0F153B!important}
+.st{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}.st:hover{transform:translateY(-10px) translateZ(30px);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px rgba(4,218,198,.45)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:860px){.nav-links{display:none!important}.h1{font-size:50px!important}.h2{font-size:36px!important}.mega{font-size:64px!important}.cpanel{max-width:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-tpl">
+<div style="font-family:'Alexandria',system-ui,sans-serif;color:#FFFFFF;background:#0B0F2E;overflow:clip;position:relative">
+
+<!-- living gradient blobs -->
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:1100px;overflow:hidden;pointer-events:none">
+<div style="position:absolute;left:-8%;top:-10%;width:620px;height:620px;border-radius:50%;background:#6200EE;filter:blur(120px);opacity:.75;animation:v-blob 18s ease-in-out infinite"></div>
+<div style="position:absolute;right:-6%;top:8%;width:560px;height:560px;border-radius:50%;background:#1F5BFF;filter:blur(130px);opacity:.6;animation:v-blob 22s -6s ease-in-out infinite"></div>
+<div style="position:absolute;left:38%;top:52%;width:420px;height:420px;border-radius:50%;background:#04DAC6;filter:blur(140px);opacity:.38;animation:v-blob 20s -10s ease-in-out infinite"></div>
+</div>
+
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:30;backdrop-filter:blur(18px);background:rgba(11,15,46,.45);border-bottom:1px solid rgba(255,255,255,.08)">
+<nav style="max-width:1280px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+<a href="#top" aria-label="Alhurr Intelligent Systems home" style="display:flex"><img src="../assets/logo-dark.png" alt="Alhurr Intelligent Systems" style="height:40px;width:auto"></a>
+<div class="nav-links" style="display:flex;gap:30px;font-size:15px"><a href="#capabilities" style="color:#fff">Capabilities</a><a href="#portfolio" style="color:#fff">Portfolio</a><a href="#sectors" style="color:#fff">Sectors</a><a href="#founder" style="color:#fff">Founder</a></div>
+<a class="btn" href="#contact" style="background:#04DAC6;color:#0F153B;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;box-sizing:border-box;display:flex;align-items:center">Let's soar</a>
+</nav>
+</header>
+
+<!-- HERO: particle morph -->
+<section id="top" style="position:relative;padding:50px 28px 60px">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:20px;align-items:center">
+<div>
+<p class="vw" style="margin:0 0 22px;display:inline-flex;gap:10px;align-items:center;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);font-size:13px;letter-spacing:.14em;text-transform:uppercase"><span style="width:8px;height:8px;border-radius:50%;background:#04DAC6;box-shadow:0 0 12px #04DAC6"></span>Abu Dhabi · UAE</p>
+<h1 class="h1" style="margin:0;font-size:86px;line-height:.98;font-weight:900;letter-spacing:-.035em">
+<span class="vw" style="animation-delay:.1s">Born to soar.</span><br>
+<span class="vw" style="animation-delay:.25s;background:linear-gradient(90deg,#04DAC6,#8B4DFF,#1F5BFF,#04DAC6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v-up 1s .25s cubic-bezier(.2,.8,.2,1) both,v-grad 6s linear infinite">Built to think.</span>
+</h1>
+<p class="vw" style="animation-delay:.4s;margin:18px 0 0;font-size:24px;font-weight:300;color:#B9BCE0" dir="rtl" lang="ar">الحر للأنظمة الذكية</p>
+<p class="vw" style="animation-delay:.5s;margin:20px 0 0;max-width:520px;font-size:19px;line-height:1.7;font-weight:300;color:#D8DAF0">Alhurr Intelligent Systems turns data into flight: AI research, software design and six specialist companies, working as one for the UAE.</p>
+<div class="vw" style="animation-delay:.65s;margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn" href="#portfolio" style="background:#04DAC6;color:#0F153B;padding:17px 30px;border-radius:999px;font-weight:700;min-height:44px;box-sizing:border-box">Explore the portfolio</a>
+<a class="btn" href="#capabilities" style="background:rgba(255,255,255,.1);color:#fff;padding:17px 30px;border-radius:999px;font-weight:500;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);min-height:44px;box-sizing:border-box">Capabilities</a>
+</div>
+</div>
+<div class="vw" style="animation-delay:.15s;position:relative;height:600px">
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+<div style="position:absolute;left:4%;bottom:12%;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);animation:v-bob 6s ease-in-out infinite"><p style="margin:0;font-size:30px;font-weight:800;color:#04DAC6;line-height:1">{{ total }}</p><p style="margin:4px 0 0;font-size:13px;color:#D8DAF0">solutions &amp; products</p></div>
+<div style="position:absolute;right:2%;top:10%;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);animation:v-bob 7s -2s ease-in-out infinite"><p style="margin:0;font-size:30px;font-weight:800;color:#B48CFF;line-height:1">6</p><p style="margin:4px 0 0;font-size:13px;color:#D8DAF0">group companies</p></div>
+</div>
+</div>
+</section>
+
+<!-- KINETIC MARQUEE -->
+<div aria-hidden="true" style="position:relative;padding:30px 0;display:grid;gap:4px;overflow:hidden">
+<div style="display:flex;width:max-content;animation:v-mq 36s linear infinite">
+<sc-for list="{{ mqA }}" as="m" hint-placeholder-count="12"><span class="mega" style="padding:0 26px;font-size:96px;font-weight:900;line-height:1.05;white-space:nowrap;color:{{ m.c }};-webkit-text-stroke:{{ m.s }}">{{ m.t }}</span></sc-for>
+</div>
+<div style="display:flex;width:max-content;animation:v-mqr 42s linear infinite">
+<sc-for list="{{ mqB }}" as="m" hint-placeholder-count="12"><span class="mega" style="padding:0 26px;font-size:96px;font-weight:900;line-height:1.05;white-space:nowrap;color:{{ m.c }};-webkit-text-stroke:{{ m.s }}">{{ m.t }}</span></sc-for>
+</div>
+</div>
+
+<!-- CAPABILITIES: coverflow carousel -->
+<section id="capabilities" style="padding:90px 0 100px">
+<div class="rv" style="max-width:1280px;margin:0 auto 34px;padding:0 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+<h2 class="h2" style="margin:0;font-size:58px;line-height:1.02;font-weight:900;letter-spacing:-.03em;max-width:660px">Eight capabilities. <span style="color:#04DAC6">Infinite combinations.</span></h2>
+<p style="margin:0;color:#B9BCE0;font-weight:300;max-width:320px;line-height:1.7">The cards glide on their own — hover to pause, or scroll with your mouse.</p>
+</div>
+<div class="car" tabindex="0" aria-label="Capabilities carousel" style="display:flex;gap:22px;overflow-x:auto;padding:30px max(28px, calc(50% - 600px)) 40px">
+<sc-for list="{{ caps }}" as="c" hint-placeholder-count="8">
+<article class="cfc" aria-hidden="{{ c.dup }}" style="flex:none;width:330px;height:440px;border-radius:32px;padding:30px;box-sizing:border-box;background:{{ c.bg }};color:{{ c.fg }};position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px rgba(0,0,0,.35)">
+<div aria-hidden="true" style="position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.14)"></div>
+<div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:15px;font-weight:800;opacity:.85">{{ c.n }}</span>
+<div style="width:96px;height:96px;border-radius:28px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;animation:v-bob 5s {{ c.dl }} ease-in-out infinite"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.p }}"></path></svg></div></div>
+<div style="position:relative"><h3 style="margin:0;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.01em">{{ c.t }}</h3><p style="margin:12px 0 0;font-size:15.5px;line-height:1.6;font-weight:300;opacity:.92">{{ c.d }}</p></div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- PORTFOLIO: full lists, chip clouds -->
+<section id="portfolio" style="padding:100px 28px;background:#FFFFFF;color:#0F153B;border-radius:48px 48px 0 0">
+<div style="max-width:1280px;margin:0 auto">
+<div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:44px">
+<h2 class="h2" style="margin:0;font-size:58px;line-height:1.02;font-weight:900;letter-spacing:-.03em;max-width:700px">The whole portfolio, <span style="color:#6200EE">at a glance.</span></h2>
+<p style="margin:0;color:#4A5079;font-weight:300;max-width:360px;line-height:1.7">All {{ total }} solutions, products and technologies across the Alhurr group, grouped by company and category.</p>
+</div>
+<div style="display:grid;gap:18px">
+<sc-for list="{{ cos }}" as="c" hint-placeholder-count="4">
+<div class="rv" style="display:flex;flex-wrap:wrap;border-radius:32px;overflow:hidden;background:#F5F4FB">
+<div class="cpanel" style="flex:1 1 280px;max-width:360px;background:{{ c.bg }};color:{{ c.fg }};padding:34px;position:relative;overflow:hidden;box-sizing:border-box;container-type:inline-size">
+<div aria-hidden="true" style="position:absolute;right:-70px;bottom:-70px;width:220px;height:220px;border:2px solid currentColor;opacity:.2;animation:v-morph 10s ease-in-out infinite"></div>
+<p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8">{{ c.idx }}</p>
+<h3 style="position:relative;margin:14px 0 0;font-size:clamp(22px,12.5cqi,42px);font-weight:900;letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere">{{ c.name }}</h3>
+<p style="margin:10px 0 0;font-size:15px;font-weight:400;opacity:.88">{{ c.focus }}</p>
+<p style="margin:28px 0 0;font-size:64px;font-weight:900;line-height:1">{{ c.count }}</p><p style="margin:4px 0 0;font-size:14px;opacity:.85">solutions in {{ c.ng }} categories</p>
+</div>
+<div style="flex:999 1 520px;min-width:0;padding:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;align-content:start">
+<sc-for list="{{ c.groups }}" as="g" hint-placeholder-count="3">
+<div><p style="margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6200EE">{{ g.h }} · {{ g.count }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ g.items }}" as="s" hint-placeholder-count="4"><span class="chipv" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:{{ s.cbg }};color:{{ s.cfg }};font-size:14px;font-weight:500;box-shadow:0 4px 12px rgba(15,21,59,.06)"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:{{ c.bg }};color:{{ c.fg }};display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.p }}"></path></svg></span>{{ s.n }}</span></sc-for>
+</div></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- SECTORS: tilted plane that lands flat -->
+<section id="sectors" style="padding:110px 28px;background:#FFFFFF;color:#0F153B;perspective:1400px">
+<div style="max-width:1280px;margin:0 auto">
+<h2 class="h2 rv" style="margin:0 0 50px;font-size:58px;line-height:1.02;font-weight:900;letter-spacing:-.03em;text-align:center">Where we <span style="background:linear-gradient(90deg,#6200EE,#04DAC6);-webkit-background-clip:text;background-clip:text;color:transparent">fly.</span></h2>
+<div class="plane" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;transform-style:preserve-3d">
+<sc-for list="{{ sectors }}" as="s" hint-placeholder-count="6">
+<div class="st" style="border-radius:28px;padding:30px;background:{{ s.bg }};color:{{ s.fg }};min-height:230px;box-sizing:border-box;position:relative;overflow:hidden">
+<svg aria-hidden="true" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:-20px;bottom:-24px;opacity:.22"><path d="{{ s.p }}"></path></svg>
+<div style="width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.p }}"></path></svg></div>
+<h3 style="margin:22px 0 0;font-size:26px;font-weight:800">{{ s.t }}</h3>
+<p style="margin:6px 0 0;font-size:15px;font-weight:300;opacity:.9;line-height:1.55;max-width:300px">{{ s.d }}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder" style="padding:110px 28px">
+<div style="max-width:1150px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:60px;align-items:center">
+<div class="rv" style="position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:0 auto">
+<div aria-hidden="true" style="position:absolute;inset:-14px;background:conic-gradient(from 0deg,#6200EE,#04DAC6,#1F5BFF,#6200EE);animation:v-morph 12s ease-in-out infinite,v-spin 30s linear infinite"></div>
+<div style="position:absolute;inset:0;overflow:hidden;animation:v-morph 12s ease-in-out infinite;background:#0F153B"><img src="../assets/founder.jpg" alt="Abdulla Abdulla, Founder of Alhurr Intelligent Systems" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%"></div>
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="position:absolute;right:2%;top:4%;animation:v-tw 3s infinite"><path d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0Z" fill="#04DAC6"></path></svg>
+</div>
+<div class="rv">
+<p style="margin:0 0 14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#04DAC6;font-weight:700">Founder &amp; Owner</p>
+<h2 class="h2" style="margin:0;font-size:56px;line-height:1.02;font-weight:900;letter-spacing:-.03em">Abdulla Abdulla</h2>
+<p style="margin:28px 0 0;font-size:23px;line-height:1.55;font-weight:300;color:#D8DAF0">“[FOUNDER'S MESSAGE — a short statement on Alhurr's vision for the UAE]”</p>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="contact" style="padding:60px 28px 120px;text-align:center;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:700px;height:400px;margin:-200px 0 0 -350px;border-radius:50%;background:#6200EE;filter:blur(140px);opacity:.5"></div>
+<h2 class="rv mega" style="position:relative;margin:0;font-size:150px;line-height:.95;font-weight:900;letter-spacing:-.05em;background:linear-gradient(90deg,#FFFFFF,#04DAC6,#8B4DFF,#FFFFFF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v-grad 5s linear infinite">Let's soar.</h2>
+<p style="position:relative;margin:22px auto 0;max-width:520px;font-size:19px;font-weight:300;line-height:1.7;color:#D8DAF0">Tell us the challenge — we'll bring the right intelligence from across the Alhurr group.</p>
+</section>
+<footer style="padding:30px 28px;border-top:1px solid rgba(255,255,255,.1)">
+<div style="max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+<img src="../assets/logo-dark.png" alt="Alhurr Intelligent Systems" style="height:32px;width:auto">
+<p style="margin:0;font-size:14px;color:#9AA0C8">Abu Dhabi, United Arab Emirates · © 2026 Alhurr Intelligent Systems</p>
+</div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top" style="position:fixed;right:24px;bottom:24px;z-index:60;width:56px;height:56px;border-radius:50%;background:#04DAC6;color:#0F153B;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(15,21,59,.3);transition:box-shadow .3s"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="28" cy="28" r="25" fill="none" stroke="rgba(15,21,59,.18)" stroke-width="3"></circle><circle class="rg" cx="28" cy="28" r="25" fill="none" stroke="#6200EE" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-linecap="round"></circle></svg><svg class="tti" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:relative;transition:transform .3s"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></a>
+</div>
+</template>
+<script src="../vendor/preact.min.js"></script>
+<script src="../dc-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.onNavClick = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      const el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      e.preventDefault();
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hdr = document.querySelector('header');
+      const offset = (hdr ? Math.max(0, hdr.getBoundingClientRect().bottom) : 80) + 20;
+      let sc = el.parentElement;
+      while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+      const behavior = reduce ? 'auto' : 'smooth';
+      if (sc && sc !== document.body) {
+        sc.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - offset), behavior });
+      } else {
+        const root = document.scrollingElement || document.documentElement;
+        const top = id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + root.scrollTop - offset);
+        window.scrollTo({ top, behavior });
+      }
+    };
+    document.addEventListener('click', this.onNavClick);
+    const car = document.querySelector('.car');
+    if (car) {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cycle = () => { const k = car.children, n = Math.floor(k.length / 2); return n && k[n] ? k[n].offsetLeft - k[0].offsetLeft : 0; };
+      let pos = car.scrollLeft, target = null, hover = false, acc = 0, lastT = 0, setting = false;
+      const tick = (t) => {
+        const dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
+        if (target !== null) {
+          const d = target - pos;
+          if (Math.abs(d) < 0.5) { pos = target; target = null; } else pos += d * 0.14;
+        } else if (!hover && !reduce) pos += 0.1 * dt;
+        const c = cycle();
+        if (c) {
+          if (pos >= c) { pos -= c; if (target !== null) target -= c; }
+          else if (pos < 0) { pos += c; if (target !== null) target += c; }
+        }
+        setting = true; car.scrollLeft = pos; setting = false;
+        this.carRaf = requestAnimationFrame(tick);
+      };
+      this.onCarScroll = () => { if (!setting && Math.abs(car.scrollLeft - pos) > 2 && target === null) pos = car.scrollLeft; };
+      this.onCarEnter = () => { hover = true; acc = 0; };
+      this.onCarLeave = () => { hover = false; };
+      this.onCarWheel = (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const dy = e.deltaY * (e.deltaMode === 1 ? 40 : 1) * 1.3;
+        acc += Math.abs(dy);
+        if (acc > cycle() + 400) return;
+        e.preventDefault();
+        target = (target === null ? pos : target) + dy;
+      };
+      car.addEventListener('wheel', this.onCarWheel, { passive: false });
+      car.addEventListener('scroll', this.onCarScroll, { passive: true });
+      car.addEventListener('mouseenter', this.onCarEnter);
+      car.addEventListener('mouseleave', this.onCarLeave);
+      car.addEventListener('focusin', this.onCarEnter);
+      car.addEventListener('focusout', this.onCarLeave);
+      this.carRaf = requestAnimationFrame(tick);
+      this.car = car;
+    }
+  }
+  constructor(props) {
+    super(props);
+    this.setCanvas = (el) => {
+      if (el && !this.cv) { this.cv = el; this.startMorph(); }
+      else if (!el && this.cv) { this.stopMorph(); this.cv = null; }
+    };
+  }
+  componentWillUnmount() { document.removeEventListener('click', this.onNavClick); cancelAnimationFrame(this.carRaf); if (this.car) { this.car.removeEventListener('wheel', this.onCarWheel); this.car.removeEventListener('scroll', this.onCarScroll); this.car.removeEventListener('mouseenter', this.onCarEnter); this.car.removeEventListener('mouseleave', this.onCarLeave); this.car.removeEventListener('focusin', this.onCarEnter); this.car.removeEventListener('focusout', this.onCarLeave); } this.stopMorph(); }
+  stopMorph() { this.dead = true; cancelAnimationFrame(this.raf); if (this.onMove) window.removeEventListener('pointermove', this.onMove); }
+  startMorph() {
+    this.dead = false;
+    const cv = this.cv, ctx = cv.getContext('2d'), N = 1700;
+    const sphere = [], torus = [], wave = [];
+    for (let i = 0; i < N; i++) {
+      const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = i * 2.399963;
+      sphere.push([Math.cos(th) * r * 0.9, y * 0.9, Math.sin(th) * r * 0.9]);
+      const u = (i / N) * 6.283 * 1, v = (i * 0.618034 % 1) * 6.283, R = 0.72, rr = 0.26;
+      torus.push([(R + rr * Math.cos(v)) * Math.cos(u * 1), rr * Math.sin(v), (R + rr * Math.cos(v)) * Math.sin(u * 1)]);
+      const gx = (i % 42) / 41 * 2 - 1, gz = Math.floor(i / 42) / 40 * 2 - 1;
+      wave.push([gx, 0, gz]);
+    }
+    let falcon = sphere.map((p) => p.slice());
+    const cols = Array.from({ length: N }, (_, i) => (i % 9 === 0 ? [4, 218, 198] : [120 + (i % 5) * 12, 40, 255]));
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const W = 160, H = Math.round(160 * img.height / img.width), oc = document.createElement('canvas');
+        oc.width = W; oc.height = H; const o = oc.getContext('2d'); o.drawImage(img, 0, 0, W, H);
+        const d = o.getImageData(0, 0, W, H).data, px = [];
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y * W + x) * 4; if (d[k + 3] > 140) px.push([x, y, d[k], d[k + 1], d[k + 2]]); }
+        if (px.length > 50) {
+          const s = 1.7 / Math.max(W, H);
+          falcon = []; for (let i = 0; i < N; i++) { const q = px[Math.floor(Math.random() * px.length)]; falcon.push([(q[0] - W / 2) * s, (q[1] - H / 2) * s, (Math.random() - 0.5) * 0.12]); cols[i] = [q[2], q[3], q[4]]; }
+        }
+      } catch (e) {}
+    };
+    img.src = '../assets/mark.png';
+    const shapes = () => [falcon, sphere, torus, wave];
+    const cur = sphere.map((p) => p.slice());
+    let mx = 0, my = 0, tmx = 0, tmy = 0;
+    this.onMove = (e) => { const b = cv.getBoundingClientRect(); tmx = (e.clientX - b.left) / b.width - 0.5; tmy = (e.clientY - b.top) / b.height - 0.5; };
+    window.addEventListener('pointermove', this.onMove);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const HOLD = 3600;
+    const frame = (t) => {
+      if (this.dead) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+      if (!w || !h) { this.raf = requestAnimationFrame(frame); return; }
+      if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      const S = shapes(), idx = reduce ? 0 : Math.floor(t / HOLD) % S.length, tgt = S[idx];
+      const isWave = idx === 3, T = t * 0.001;
+      for (let i = 0; i < N; i++) {
+        const g = tgt[i]; let gy = g[1];
+        if (isWave) gy = Math.sin(g[0] * 4 + T * 3.2) * 0.12 + Math.cos(g[2] * 5 + T * 2.4) * 0.1;
+        const c = cur[i], k = reduce ? 1 : 0.09 + (i % 7) * 0.006;
+        c[0] += (g[0] - c[0]) * k; c[1] += (gy - c[1]) * k; c[2] += (g[2] - c[2]) * k;
+      }
+      mx += (tmx - mx) * 0.08; my += (tmy - my) * 0.08;
+      const ay = (idx === 0 ? Math.sin(T * 1.1) * 0.5 : T * 0.7) + mx * 0.9;
+      const ax = (isWave ? 0.55 : 0.12) + my * 0.5;
+      const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      const R = Math.min(w, h) * 0.42, ox = w / 2, oy = h / 2, f = 3;
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < N; i++) {
+        const p = cur[i], x0 = p[0] * cy + p[2] * sy, z0 = -p[0] * sy + p[2] * cy;
+        const y = p[1] * cx - z0 * sx, z = p[1] * sx + z0 * cx, kk = f / (f + z);
+        const s = (1.2 + (1 - z) * 1.1) * kk, col = cols[i], a = Math.max(0.25, Math.min(1, 0.75 - z * 0.4));
+        ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a.toFixed(2) + ')';
+        ctx.fillRect(ox + x0 * R * kk - s / 2, oy + y * R * kk - s / 2, s, s);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      if (!reduce) this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+  renderVals() {
+    const I = {
+      athlete: 'M12 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 21l3-7-3-3 4-3 3 3h3M11 14l3 3v4',
+      chart: 'M4 20V10M10 20V4M16 20v-8M22 20H2',
+      heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+      stadium: 'M3 9c0-2 4-4 9-4s9 2 9 4v6c0 2-4 4-9 4s-9-2-9-4V9zM3 9c0 2 4 4 9 4s9-2 9-4',
+      cube: 'M12 2l9 5v10l-9 5-9-5V7l9-5zM12 12l9-5M12 12v10M12 12L3 7',
+      monitor: 'M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-3 2 2 4-4',
+      trophy: 'M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8',
+      users: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6',
+      building: 'M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18',
+      scale: 'M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6zM8 21h8',
+      bus: 'M5 17V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11M5 13h14M5 17h14M7 20v-3M17 20v-3M8 9h8',
+      pin: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+      display: 'M3 5h18v10H3zM7 19h10M6 9h6M6 12h9',
+      card: 'M3 6h18v12H3zM3 10h18M7 15h3',
+      sync: 'M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5',
+      bolt: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z',
+      route: 'M6 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 17V9a4 4 0 0 1 4-4h2M18 7v8a4 4 0 0 1-4 4h-2',
+      city: 'M3 21h18M5 21V8l5-3v16M10 21V3h7v18M19 21V11h-2M13 7h1M13 11h1M13 15h1',
+      eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      signal: 'M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0M12 12v9',
+      leaf: 'M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7',
+      parking: 'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',
+      sprout: 'M12 21V10M12 10c0-4 3-7 8-7 0 5-3 8-8 7zM12 14c0-3-2-5-7-5 0 4 2 6 7 5z',
+      coin: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15 9a3 3 0 0 0-3-1c-2 0-3 1-3 2s1 2 3 2 3 1 3 2-1 2-3 2a3 3 0 0 1-3-1M12 6v2M12 16v2',
+      target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',
+      sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+      cloud: 'M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7z',
+      truck: 'M2 6h12v10H2zM14 10h4l4 4v2h-8M6 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM17 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+      box: 'M3 7l9-4 9 4v10l-9 4-9-4V7zM3 7l9 4 9-4M12 11v10',
+      ship: 'M3 17l2 4h14l2-4H3zM5 17v-6h14v6M9 11V7h6v4M12 3v4',
+      drop: 'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z',
+      shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4',
+      plane: 'M2 16l20-8-4 9-6-2-3 4v-5L2 16zM9 14l9-6',
+      turn: 'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',
+      container: 'M3 8h18v11H3zM3 8l3-4h12l3 4M8 8v11M16 8v11',
+      layers: 'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5',
+      send: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z',
+      hub: 'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      db: 'M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+      road: 'M4 21L9 3M20 21L15 3M12 6v2M12 11v2M12 16v2',
+      train: 'M6 3h12a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM4 10h16M8 21l2-4M16 21l-2-4',
+      grad: 'M2 9l10-5 10 5-10 5L2 9zM6 11v5c3 2 9 2 12 0v-5',
+      cart: 'M3 4h2l2.5 11h11l2-8H6.5M9 19a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM18 19a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
+      cross: 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z',
+      lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+      factory: 'M2 21V10l6 4V10l6 4V6l8 5v10H2zM6 17h2M11 17h2M16 17h2',
+      pick: 'M14 4c3 0 6 2 7 5-3-2-7-2-10 0M12 7L3 21',
+      brain: 'M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 4 8a3 3 0 0 0 0 6 3 3 0 0 0 3 4 3 3 0 0 0 5 1V5zM12 5a3 3 0 0 1 5.6-1.5A3 3 0 0 1 20 8a3 3 0 0 1 0 6 3 3 0 0 1-3 4 3 3 0 0 1-5 1',
+      chip: 'M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4',
+      globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+      chain: 'M3 3h7v7H3zM14 14h7v7h-7zM10 7h4a2 2 0 0 1 2 2v5',
+      wifi: 'M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01',
+      pen: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z',
+      code: 'M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14',
+      bulb: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',
+      payment: 'M3 6h18v12H3zM3 10h18M15 15h3',
+      traffic: 'M8 2h8v20H8zM12 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+      lamp: 'M6 22V8a5 5 0 0 1 5-5h5M16 3v3M13 6h6l-1 3h-4l-1-3zM3 22h6',
+      speaker: 'M6 3h12v18H6zM12 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 7h.01',
+      charger: 'M5 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18M3 22h14M15 9h2a2 2 0 0 1 2 2v4a1 1 0 0 0 2 0V8l-3-3M10 6l-2 4h4l-2 4',
+      router: 'M3 14h18v6H3zM7 17h.01M11 17h.01M8 14L6 8M16 14l2-6M9 5a5 5 0 0 1 6 0',
+      gift: 'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z',
+      qr: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3z',
+      wallet: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zM3 7l3-4h11v4M16 13h2',
+      report: 'M6 2h9l5 5v15H6zM15 2v5h5M9 13h7M9 17h5'
+    };
+    const raw = [
+      ['Athlete Intelligence Platform', 'athlete', 'Find talent earlier and develop potential.', 'Kridanex', 'sports'],
+      ['Sports Assessment & Analytics', 'chart', 'Measure potential. Unlock performance.', 'Kridanex', 'sports'],
+      ['Volunteer Management System', 'heart', 'Powering the human force behind the games.', 'Kridanex', 'sports'],
+      ['Smart Stadium Solutions', 'stadium', 'Safer events and smarter operations.', 'Kridanex', 'sports'],
+      ['Stadium Digital Twin', 'cube', 'The virtual brain of your venue.', 'Kridanex', 'sports'],
+      ['Command & Control Centre', 'monitor', 'One view. Complete control.', 'Kridanex', 'sports'],
+      ['Sporting Events & Fitness Competitions', 'trophy', 'Turning fitness into a sport for everyone.', 'Kridanex', 'sports'],
+      ['Games Management System', 'users', 'From registration to results.', 'Kridanex', 'sports'],
+      ['Asset & Academy Management System', 'building', 'Every venue and every academy, mapped.', 'Kridanex', 'sports'],
+      ['Governance, Financial & Administration System', 'scale', 'Transparent sports administration.', 'Kridanex', 'sports'],
+      ['Locomate', 'bus', 'Mobility product suite.', 'Amnex', 'mobility'],
+      ['Locomate – AVLS', 'pin', 'Locomate module.', 'Amnex', 'mobility'],
+      ['Locomate – DMS', 'db', 'Locomate module.', 'Amnex', 'mobility'],
+      ['Locomate – PIS', 'display', 'Locomate module.', 'Amnex', 'mobility'],
+      ['Locomate – P&S', 'card', 'Locomate module.', 'Amnex', 'mobility'],
+      ['Locomate – IMS', 'layers', 'Locomate module.', 'Amnex', 'mobility'],
+      ['Syncnex', 'sync', 'Mobility product.', 'Amnex', 'mobility'],
+      ['Rapidgo', 'bolt', 'Mobility product.', 'Amnex', 'mobility'],
+      ['XUP', 'route', 'Mobility product.', 'Amnex', 'mobility'],
+      ['Elbtros', 'send', 'Mobility product.', 'Amnex', 'mobility'],
+      ['Outline', 'city', 'Smart city product.', 'Amnex', 'mobility'],
+      ['Spectator', 'eye', 'Smart city product.', 'Amnex', 'mobility'],
+      ['IION', 'signal', 'Smart city product.', 'Amnex', 'mobility'],
+      ['Ecokeeper', 'leaf', 'Smart city product.', 'Amnex', 'mobility'],
+      ['Spotlock', 'parking', 'Smart city product.', 'Amnex', 'mobility'],
+      ['Agrogate', 'sprout', 'Agriculture product.', 'Amnex', 'agri'],
+      ['Agrogate Finance', 'coin', 'Agriculture product.', 'Amnex', 'agri'],
+      ['Croptrack', 'target', 'Agriculture product.', 'Amnex', 'agri'],
+      ['Farmlive', 'sun', 'Agriculture product.', 'Amnex', 'agri'],
+      ['Recloud', 'cloud', 'Agriculture product.', 'Amnex', 'agri'],
+      ['Nirikshak', 'eye', 'Resource & logistics product.', 'Amnex', 'agri'],
+      ['Eargo', 'bolt', 'Resource & logistics product.', 'Amnex', 'agri'],
+      ['Veintex', 'factory', 'Resource & logistics product.', 'Amnex', 'agri'],
+      ['Trackous', 'truck', 'Resource & logistics product.', 'Amnex', 'agri'],
+      ['Portvein', 'ship', 'Resource & logistics product.', 'Amnex', 'agri'],
+      ['Samarth', 'chart', 'Resource & logistics product.', 'Amnex', 'agri'],
+      ['Dairynex', 'drop', 'Resource & logistics product.', 'Amnex', 'agri'],
+      ['AeroTurn 360', 'turn', 'Computer-vision turnaround tracking and apron safety.', 'MaxSapient', 'aviation'],
+      ['ULD-IMS', 'container', 'Real-time container tracking and defect scanning.', 'MaxSapient', 'aviation'],
+      ['CBOS', 'layers', '3D cargo build optimisation with AR-guided packing.', 'MaxSapient', 'aviation'],
+      ['CurbFlow AI', 'send', 'Landside digital twin predicting curbside congestion.', 'MaxSapient', 'aviation'],
+      ['Total Airport Management', 'hub', 'Cognitive hub unifying airside, terminal and landside.', 'MaxSapient', 'aviation'],
+      ['AODB', 'db', 'Flight database with delay-cascade prediction.', 'MaxSapient', 'aviation'],
+      ['fuseNETS', 'brain', 'Where vision models are researched, built and deployed.', 'Metafusion', 'vision'],
+      ['Highways (ITMS)', 'road', 'Intelligent transportation.', 'Metafusion', 'vision'],
+      ['Metro & Railways', 'train', 'Intelligent transportation.', 'Metafusion', 'vision'],
+      ['Aviation', 'plane', 'Intelligent transportation.', 'Metafusion', 'vision'],
+      ['Ports', 'ship', 'Intelligent transportation.', 'Metafusion', 'vision'],
+      ['Smart & Safe City', 'shield', 'Digital cities.', 'Metafusion', 'vision'],
+      ['Intelligent Traffic (ITMS)', 'route', 'Digital cities.', 'Metafusion', 'vision'],
+      ['Intelligent Banking', 'building', 'Intelligent buildings.', 'Metafusion', 'vision'],
+      ['Smart Campuses', 'grad', 'Intelligent buildings.', 'Metafusion', 'vision'],
+      ['Smart Retail', 'cart', 'Intelligent buildings.', 'Metafusion', 'vision'],
+      ['IT Parks', 'city', 'Intelligent buildings.', 'Metafusion', 'vision'],
+      ['Healthcare', 'cross', 'Intelligent buildings.', 'Metafusion', 'vision'],
+      ['Prisons', 'lock', 'Intelligent buildings.', 'Metafusion', 'vision'],
+      ['Defence', 'shield', 'Critical infrastructure.', 'Metafusion', 'vision'],
+      ['Power & Energy', 'bolt', 'Critical infrastructure.', 'Metafusion', 'vision'],
+      ['Mining', 'pick', 'Critical infrastructure.', 'Metafusion', 'vision'],
+      ['Connected Manufacturing', 'factory', 'Industry 4.0.', 'Metafusion', 'vision'],
+      ['Warehouse & Logistics', 'box', 'Industry 4.0.', 'Metafusion', 'vision'],
+      ['Advance Analytics', 'chart', 'Core technology.', 'Amnex', 'tech'],
+      ['AI / ML', 'brain', 'Core technology.', 'Amnex', 'tech'],
+      ['Automatic Payments', 'payment', 'Core technology.', 'Amnex', 'tech'],
+      ['Blockchain', 'chain', 'Core technology.', 'Amnex', 'tech'],
+      ['Cloud Technology', 'cloud', 'Core technology.', 'Amnex', 'tech'],
+      ['Edge Computing', 'chip', 'Core technology.', 'Amnex', 'tech'],
+      ['Geospatial Engineering', 'globe', 'Core technology.', 'Amnex', 'tech'],
+      ['IoT & Machine to Machine', 'wifi', 'Core technology.', 'Amnex', 'tech'],
+      ['User Experience', 'pen', 'Core technology.', 'Amnex', 'tech'],
+      ['AstroNode', 'router', 'Reliable field automation for critical utility infrastructure.', 'ImmensysTech', 'hardware'],
+      ['PrismEdge', 'chip', 'Edge computing for secure monitoring of distributed utility networks.', 'ImmensysTech', 'hardware'],
+      ['VoyageEdge', 'bus', 'Edge computing platform for connected transportation.', 'ImmensysTech', 'hardware'],
+      ['VoyagePulse', 'charger', 'High-speed EV fast charger for highways, fleets and public hubs.', 'ImmensysTech', 'hardware'],
+      ['VertexNode', 'hub', 'Rugged edge computing for real-time industrial operations.', 'ImmensysTech', 'hardware'],
+      ['RayLink', 'lamp', 'Wireless streetlight controller for connected public lighting.', 'ImmensysTech', 'hardware'],
+      ['NovaControl', 'traffic', 'Intelligent edge traffic controller that eases congestion in real time.', 'ImmensysTech', 'hardware'],
+      ['AuraBox', 'speaker', 'Smart audio notification device for instant transaction confirmations.', 'ImmensysTech', 'hardware'],
+      ['PPI', 'card', 'Prepaid payment instruments, including card-based payments, on one platform.', 'AndPayments', 'payments'],
+      ['AndBite', 'gift', 'Prepaid employee-benefit card with tax-saving programmes built in.', 'AndPayments', 'payments'],
+      ['AndBiz', 'qr', 'UPI payments with an instant-audio soundbox made in India.', 'AndPayments', 'payments'],
+      ['AndPay', 'wallet', 'One integration for cards, UPI, net banking and wallets.', 'AndPayments', 'payments'],
+      ['APAAR', 'report', 'AI analytics that turns compliance work into audit-ready insight.', 'AndPayments', 'payments'],
+      ['AndGRC', 'shield', 'Governance, risk and compliance in one structured framework.', 'AndPayments', 'payments']
+    ];
+    const tn = { Kridanex: ['#6200EE', '#fff'], Amnex: ['#0F153B', '#fff'], MaxSapient: ['#1F5BFF', '#fff'], Metafusion: ['#04DAC6', '#0F153B'], ImmensysTech: ['#00796D', '#fff'], AndPayments: ['#3D0099', '#fff'] };
+    const all = raw.map((r) => ({ n: r[0], p: I[r[1]], d: r[2], co: r[3], cbg: '#FFFFFF', cfg: '#0F153B' }));
+    const C = [
+      ['Amnex', 'Mobility · Smart city · Agriculture · Logistics', [
+        ['Mobility', ['Locomate', 'Locomate – AVLS', 'Locomate – DMS', 'Locomate – PIS', 'Locomate – P&S', 'Locomate – IMS', 'Syncnex', 'Rapidgo', 'XUP', 'Elbtros']],
+        ['Smart city', ['Outline', 'Spectator', 'IION', 'Ecokeeper', 'Spotlock']],
+        ['Agriculture', ['Agrogate', 'Agrogate Finance', 'Croptrack', 'Farmlive', 'Recloud']],
+        ['Resource & logistics', ['Nirikshak', 'Eargo', 'Veintex', 'Trackous', 'Portvein', 'Samarth', 'Dairynex']],
+        ['Technology', ['Advance Analytics', 'AI / ML', 'Automatic Payments', 'Blockchain', 'Cloud Technology', 'Edge Computing', 'Geospatial Engineering', 'IoT & Machine to Machine', 'User Experience']]]],
+      ['ImmensysTech', 'Industrial-grade hardware', [
+        ['Utility automation', ['AstroNode', 'PrismEdge']],
+        ['Mobility & transport', ['VoyageEdge', 'VoyagePulse']],
+        ['Edge intelligence', ['VertexNode']],
+        ['Urban infrastructure', ['RayLink', 'NovaControl']],
+        ['Customer interaction', ['AuraBox']]]],
+      ['Kridanex', 'Sports intelligence', [
+        ['Athletes & performance', ['Athlete Intelligence Platform', 'Sports Assessment & Analytics', 'Sporting Events & Fitness Competitions', 'Games Management System']],
+        ['Venues & operations', ['Smart Stadium Solutions', 'Stadium Digital Twin', 'Command & Control Centre', 'Asset & Academy Management System']],
+        ['People & governance', ['Volunteer Management System', 'Governance, Financial & Administration System']]]],
+      ['MaxSapient', 'Aviation & manufacturing AI', [
+        ['Airside & cargo', ['AeroTurn 360', 'ULD-IMS', 'CBOS']],
+        ['Airport operations', ['CurbFlow AI', 'Total Airport Management', 'AODB']]]],
+      ['Metafusion', 'Vision AI · fuseNETS', [
+        ['Platform & transportation', ['fuseNETS', 'Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports']],
+        ['Digital cities & buildings', ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses', 'Smart Retail', 'IT Parks', 'Healthcare', 'Prisons']],
+        ['Critical infrastructure & Industry 4.0', ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics']]]],
+      ['AndPayments', 'Payments & fintech', [
+        ['Payment products', ['PPI', 'AndBite', 'AndBiz', 'AndPay']],
+        ['Intelligence & compliance', ['APAAR', 'AndGRC']]]]
+    ];
+    const cos = C.map((c, i) => {
+      const groups = c[2].map((g) => { const items = g[1].map((n) => all.find((s) => s.co === c[0] && s.n === n)).filter(Boolean); return { h: g[0], items, count: items.length }; });
+      return { name: c[0], focus: c[1], idx: '0' + (i + 1), bg: tn[c[0]][0], fg: tn[c[0]][1], groups, ng: groups.length, count: groups.reduce((a, g) => a + g.count, 0) };
+    });
+    const gp = [['linear-gradient(150deg,#6200EE,#1F5BFF)', '#fff'], ['linear-gradient(150deg,#04DAC6,#1F5BFF)', '#0F153B'], ['linear-gradient(150deg,#1F5BFF,#0F153B)', '#fff'], ['linear-gradient(150deg,#8B4DFF,#04DAC6)', '#0F153B']];
+    const caps = [
+      ['AI & Machine Learning', 'brain', 'Models that predict, classify and recommend — deployed where decisions happen.'],
+      ['Computer Vision', 'eye', 'Cameras that understand safety, traffic, crowds, assets and defects in real time.'],
+      ['Digital Twins', 'cube', 'Live virtual replicas of venues, airports and cities to simulate before acting.'],
+      ['IoT & Edge Computing', 'chip', 'Connected sensors and machine-to-machine systems processing data at the source.'],
+      ['Advanced Analytics', 'chart', 'Command centres and decision intelligence in one clear view.'],
+      ['Geospatial Engineering', 'globe', 'Location intelligence for fleets, farms, infrastructure and planning.'],
+      ['Cloud, Payments & Blockchain', 'cloud', 'Cloud-native platforms, automatic payments and trusted records.'],
+      ['Software & Experience Design', 'code', 'Products and systems designed around the people who use them.']
+    ].map((c, i) => ({ n: '0' + (i + 1), t: c[0], p: I[c[1]], d: c[2], bg: gp[i % 4][0], fg: gp[i % 4][1], dl: (-i * 0.6) + 's' }));
+    const words = ['SPORTS', 'PAYMENTS', 'AVIATION', 'SMART CITIES', 'UTILITIES', 'AGRICULTURE', 'LOGISTICS', 'VISION AI'];
+    const style = (i, flip) => ((i + flip) % 2 ? { c: 'rgba(255,255,255,.42)', s: '0px transparent' } : { c: ['#04DAC6', '#8B4DFF', '#1F5BFF'][i % 3], s: '0px transparent' });
+    const mqA = words.concat(words).map((t, i) => ({ t: t + ' ✦', ...style(i, 0) }));
+    const words2 = ['AI', 'COMPUTER VISION', 'DIGITAL TWINS', 'IOT & EDGE', 'GEOSPATIAL', 'ANALYTICS'];
+    const mqB = words2.concat(words2).map((t, i) => ({ t: t + ' ✦', ...style(i, 1) }));
+    const sec = [
+      ['Sports & Stadiums', 'trophy', 'Talent, performance, venues and major events — powered by Kridanex.', 'linear-gradient(140deg,#6200EE,#8B4DFF)', '#fff'],
+      ['Aviation & Airports', 'plane', 'Turnaround, cargo and airport operations AI from MaxSapient.', 'linear-gradient(140deg,#1F5BFF,#4D86FF)', '#fff'],
+      ['Smart Cities & Mobility', 'city', 'Transport, traffic, lighting and safe-city systems from Amnex, Metafusion and ImmensysTech.', 'linear-gradient(140deg,#0F153B,#2A3270)', '#fff'],
+      ['Agriculture & Food', 'sprout', 'Crop tracking, farm finance and dairy supply from Amnex.', 'linear-gradient(140deg,#04DAC6,#7DF3E6)', '#0F153B'],
+      ['Logistics & Ports', 'box', 'Cargo, fleets, ports and warehouses across the group.', 'linear-gradient(140deg,#8B4DFF,#04DAC6)', '#0F153B'],
+      ['Payments & Fintech', 'card', 'Prepaid instruments, merchant and online payments, and compliance from AndPayments.', 'linear-gradient(140deg,#3D0099,#6200EE)', '#fff'],
+      ['Utilities & EV Charging', 'charger', 'Field automation, edge devices and EV fast charging from ImmensysTech.', 'linear-gradient(140deg,#00796D,#04DAC6)', '#fff'],
+      ['Security & Infrastructure', 'shield', 'Vision AI for defence, energy and mining from Metafusion.', 'linear-gradient(140deg,#2A3270,#6200EE)', '#fff']
+    ];
+    const sectors = sec.map((s) => ({ t: s[0], p: I[s[1]], d: s[2], bg: s[3], fg: s[4] }));
+    const capsLoop = caps.concat(caps.map((c) => ({ ...c, dup: true })));
+    return { setCanvas: this.setCanvas, total: all.length, cos, caps: capsLoop, mqA, mqB, sectors };
+  }
+}
+
+DCRuntime.mount(Component, {});
+</script>
+</body>
+</html>
