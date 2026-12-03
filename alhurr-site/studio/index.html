@@ -346,8 +346,8 @@ class Component extends DCLogic {
       ['Payments & Fintech', 'AndPayments', 'card', ['PPI · AndBite', 'AndBiz soundbox', 'AndPay', 'APAAR · AndGRC'], '#3D0099', '#fff', '#04DAC6', '#0F153B', 'rgba(255,255,255,.14)'],
       ['Smart Cities & Mobility', 'Amnex · Metafusion · ImmensysTech', 'city', ['Locomate suite', 'Smart & Safe City', 'RayLink · NovaControl', 'VoyageEdge · VoyagePulse'], '#FFFFFF', '#0F153B', '#6200EE', '#fff', '#F3F2F8'],
       ['Agriculture & Food', 'Amnex', 'sprout', ['Agrogate & Agrogate Finance', 'Croptrack', 'Farmlive', 'Dairynex'], '#04DAC6', '#0F153B', '#0F153B', '#04DAC6', 'rgba(255,255,255,.45)'],
-      ['Logistics & Ports', 'Amnex · MaxSapient · Metafusion', 'box', ['ULD-IMS & CBOS cargo', 'Trackous · Portvein', 'Ports vision AI', 'Warehouse & Logistics'], '#1F5BFF', '#fff', '#fff', '#1F5BFF', 'rgba(255,255,255,.14)'],
-      ['Utilities, Energy & Security', 'ImmensysTech · Metafusion', 'shield', ['AstroNode · PrismEdge', 'VertexNode', 'fuseNETS vision models', 'Defence · Power & Energy'], '#E5DCFB', '#0F153B', '#0F153B', '#fff', 'rgba(255,255,255,.6)']
+      ['Logistics & Ports', 'Amnex · Metafusion · MaxSapient', 'box', ['ULD-IMS & CBOS cargo', 'Trackous · Portvein', 'Ports vision AI', 'Warehouse & Logistics'], '#1F5BFF', '#fff', '#fff', '#1F5BFF', 'rgba(255,255,255,.14)'],
+      ['Utilities, Energy & Security', 'Metafusion · ImmensysTech', 'shield', ['AstroNode · PrismEdge', 'VertexNode', 'fuseNETS vision models', 'Defence · Power & Energy'], '#E5DCFB', '#0F153B', '#0F153B', '#fff', 'rgba(255,255,255,.6)']
     ];
     const sectors = S.map((s, i) => { const o = i - (S.length - 1) / 2; return { t: s[0], co: s[1], p: P[s[2]], items: s[3], bg: s[4], fg: s[5], ibg: s[6], ifg: s[7], chip: s[8], x: (o * 128) + 'px', y: (Math.abs(o) * Math.abs(o) * 9) + 'px', r: (o * 5) + 'deg' }; });
     const I = {
@@ -512,6 +512,10 @@ class Component extends DCLogic {
         ['Agriculture', ['Agrogate', 'Agrogate Finance', 'Croptrack', 'Farmlive', 'Recloud']],
         ['Resource & logistics', ['Nirikshak', 'Eargo', 'Veintex', 'Trackous', 'Portvein', 'Samarth', 'Dairynex']],
         ['Technology', ['Advance Analytics', 'AI / ML', 'Automatic Payments', 'Blockchain', 'Cloud Technology', 'Edge Computing', 'Geospatial Engineering', 'IoT & Machine to Machine', 'User Experience']]]],
+      ['Metafusion', 'Vision AI', 'Home of fuseNETS, where vision models are researched, built and deployed across transport, cities, buildings, critical infrastructure and industry.', '#04DAC6', '#0F153B', 'rgba(255,255,255,.45)', [
+        ['Platform & transportation', ['fuseNETS', 'Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports']],
+        ['Digital cities & buildings', ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses', 'Smart Retail', 'IT Parks', 'Healthcare', 'Prisons']],
+        ['Critical infrastructure & Industry 4.0', ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics']]]],
       ['ImmensysTech', 'Industrial-grade hardware', 'Engineered for real-world impact: industrial-grade devices for utilities, mobility, edge intelligence, urban infrastructure and customer interaction, built for places where operations never stop.', '#00796D', '#fff', 'rgba(255,255,255,.16)', [
         ['Utility automation', ['AstroNode', 'PrismEdge']],
         ['Mobility & transport', ['VoyageEdge', 'VoyagePulse']],
@@ -525,10 +529,6 @@ class Component extends DCLogic {
       ['MaxSapient', 'Aviation & manufacturing AI', 'Intelligence that operates, not just advises: computer vision, digital twins and prediction engines running live on the apron, landside and in cargo.', '#1F5BFF', '#fff', 'rgba(255,255,255,.16)', [
         ['Airside & cargo', ['AeroTurn 360', 'ULD-IMS', 'CBOS']],
         ['Airport operations', ['CurbFlow AI', 'Total Airport Management', 'AODB']]]],
-      ['Metafusion', 'Vision AI', 'Home of fuseNETS, where vision models are researched, built and deployed across transport, cities, buildings, critical infrastructure and industry.', '#04DAC6', '#0F153B', 'rgba(255,255,255,.45)', [
-        ['Platform & transportation', ['fuseNETS', 'Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports']],
-        ['Digital cities & buildings', ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses', 'Smart Retail', 'IT Parks', 'Healthcare', 'Prisons']],
-        ['Critical infrastructure & Industry 4.0', ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics']]]],
       ['AndPayments', 'Payments & fintech', 'Connecting every payment possibility: payment instruments, infrastructure, intelligence and compliance solutions that help businesses build, connect and scale financial products.', '#3D0099', '#fff', 'rgba(255,255,255,.14)', [
         ['Payment products', ['PPI', 'AndBite', 'AndBiz', 'AndPay']],
         ['Intelligence & compliance', ['APAAR', 'AndGRC']]]]

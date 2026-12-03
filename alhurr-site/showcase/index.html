@@ -504,10 +504,10 @@ class Component extends DCLogic {
     const byCo = (n) => all.filter((s) => s.co === n).length;
     const cos = [
       ['Amnex', 'Mobility, smart city, agriculture and logistics', 'amnex.com', 'https://www.amnex.com/', 'bus', '#0F153B', '#fff'],
+      ['Metafusion', 'Vision AI for critical environments', 'nextmetalabs.com', 'https://nextmetalabs.com/', 'eye', '#04DAC6', '#0F153B'],
       ['ImmensysTech', 'Industrial-grade hardware for utilities, mobility and cities', 'immensystech.com', '', 'router', '#00796D', '#fff'],
       ['Kridanex', 'Sports intelligence for nations, federations and venues', 'kridanex.com', 'https://www.kridanex.com/', 'trophy', '#6200EE', '#fff'],
       ['MaxSapient', 'Operational AI for aviation and manufacturing', 'maxsapient.com', 'https://maxsapient.com/', 'plane', '#1F5BFF', '#fff'],
-      ['Metafusion', 'Vision AI for critical environments', 'nextmetalabs.com', 'https://nextmetalabs.com/', 'eye', '#04DAC6', '#0F153B'],
       ['AndPayments', 'Payment instruments, infrastructure and compliance', 'andpayments.com', '', 'card', '#3D0099', '#fff']
     ].map((c) => ({ name: c[0], focus: c[1], site: c[2], url: c[3], p: I[c[4]], bg: c[5], fg: c[6], count: byCo(c[0]) }));
     const layers = [
@@ -526,6 +526,10 @@ class Component extends DCLogic {
         ['Agriculture', ['Agrogate', 'Agrogate Finance', 'Croptrack', 'Farmlive', 'Recloud']],
         ['Resource & logistics', ['Nirikshak', 'Eargo', 'Veintex', 'Trackous', 'Portvein', 'Samarth', 'Dairynex']],
         ['Technology', ['Advance Analytics', 'AI / ML', 'Automatic Payments', 'Blockchain', 'Cloud Technology', 'Edge Computing', 'Geospatial Engineering', 'IoT & Machine to Machine', 'User Experience']]]],
+      ['Metafusion', 'Vision AI', 'Home of fuseNETS, where vision models are researched, built and deployed across transport, cities, buildings, critical infrastructure and industry.', '#04DAC6', '#0F153B', 'rgba(255,255,255,.45)', [
+        ['Platform & transportation', ['fuseNETS', 'Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports']],
+        ['Digital cities & buildings', ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses', 'Smart Retail', 'IT Parks', 'Healthcare', 'Prisons']],
+        ['Critical infrastructure & Industry 4.0', ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics']]]],
       ['ImmensysTech', 'Industrial-grade hardware', 'Engineered for real-world impact: industrial-grade devices for utilities, mobility, edge intelligence, urban infrastructure and customer interaction, built for places where operations never stop.', '#00796D', '#fff', 'rgba(255,255,255,.16)', [
         ['Utility automation', ['AstroNode', 'PrismEdge']],
         ['Mobility & transport', ['VoyageEdge', 'VoyagePulse']],
@@ -539,10 +543,6 @@ class Component extends DCLogic {
       ['MaxSapient', 'Aviation & manufacturing AI', 'Intelligence that operates, not just advises: computer vision, digital twins and prediction engines running live on the apron, landside and in cargo.', '#1F5BFF', '#fff', 'rgba(255,255,255,.16)', [
         ['Airside & cargo', ['AeroTurn 360', 'ULD-IMS', 'CBOS']],
         ['Airport operations', ['CurbFlow AI', 'Total Airport Management', 'AODB']]]],
-      ['Metafusion', 'Vision AI', 'Home of fuseNETS, where vision models are researched, built and deployed across transport, cities, buildings, critical infrastructure and industry.', '#04DAC6', '#0F153B', 'rgba(255,255,255,.45)', [
-        ['Platform & transportation', ['fuseNETS', 'Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports']],
-        ['Digital cities & buildings', ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses', 'Smart Retail', 'IT Parks', 'Healthcare', 'Prisons']],
-        ['Critical infrastructure & Industry 4.0', ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics']]]],
       ['AndPayments', 'Payments & fintech', 'Connecting every payment possibility: payment instruments, infrastructure, intelligence and compliance solutions that help businesses build, connect and scale financial products.', '#3D0099', '#fff', 'rgba(255,255,255,.14)', [
         ['Payment products', ['PPI', 'AndBite', 'AndBiz', 'AndPay']],
         ['Intelligence & compliance', ['APAAR', 'AndGRC']]]]

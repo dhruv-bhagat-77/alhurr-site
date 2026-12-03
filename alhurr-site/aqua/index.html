@@ -241,7 +241,7 @@ class Component extends DCLogic {
   stopNet() { cancelAnimationFrame(this.raf); if (this.onMove) window.removeEventListener('pointermove', this.onMove); }
   startNet() {
     const cv = this.cv, ctx = cv.getContext('2d');
-    const names = ['Amnex', 'ImmensysTech', 'Kridanex', 'MaxSapient', 'Metafusion', 'AndPayments'];
+    const names = ['Amnex', 'Metafusion', 'ImmensysTech', 'Kridanex', 'MaxSapient', 'AndPayments'];
     const nodes = [{ p: [0, 0, 0], kind: 0 }], edges = [];
     names.forEach((nm, i) => {
       const a = i / names.length * 6.283 + 0.4, e = (i % 2 ? 0.35 : -0.3);
@@ -318,6 +318,12 @@ class Component extends DCLogic {
           { h: 'Mobility & smart city', items: ['Locomate (AVLS, DMS, PIS, P&S, IMS)', 'Syncnex · Rapidgo · XUP · Elbtros', 'Outline · Spectator · IION', 'Ecokeeper · Spotlock'] },
           { h: 'Agriculture & logistics', items: ['Agrogate · Agrogate Finance', 'Croptrack · Farmlive · Recloud', 'Nirikshak · Eargo · Veintex · Trackous', 'Portvein · Samarth · Dairynex'] }
         ] },
+      { name: 'Metafusion', focus: 'Vision AI for critical environments', site: 'nextmetalabs.com', url: 'https://nextmetalabs.com/',
+        about: 'Home of fuseNETS, where vision models are researched, built and deployed.',
+        groups: [
+          { h: 'Transport & cities', items: ['Highways (ITMS) · Metro & Railways', 'Aviation · Ports', 'Smart & Safe City · Intelligent Traffic'] },
+          { h: 'Buildings & industry', items: ['Banking · Campuses · Retail · IT Parks', 'Healthcare · Prisons', 'Defence · Power & Energy · Mining', 'Connected Manufacturing · Warehousing'] }
+        ] },
       { name: 'ImmensysTech', focus: 'Industrial-grade hardware for utilities, mobility and cities', site: 'immensystech.com', url: '',
         about: 'Engineered for real-world impact: industrial-grade devices for utilities, mobility, edge intelligence, urban infrastructure and customer interaction, built for places where operations never stop.',
         groups: [
@@ -335,12 +341,6 @@ class Component extends DCLogic {
         groups: [
           { h: 'Airside & cargo', items: ['AeroTurn 360', 'ULD-IMS', 'CBOS'] },
           { h: 'Airport operations', items: ['CurbFlow AI', 'Total Airport Management', 'AODB'] }
-        ] },
-      { name: 'Metafusion', focus: 'Vision AI for critical environments', site: 'nextmetalabs.com', url: 'https://nextmetalabs.com/',
-        about: 'Home of fuseNETS, where vision models are researched, built and deployed.',
-        groups: [
-          { h: 'Transport & cities', items: ['Highways (ITMS) · Metro & Railways', 'Aviation · Ports', 'Smart & Safe City · Intelligent Traffic'] },
-          { h: 'Buildings & industry', items: ['Banking · Campuses · Retail · IT Parks', 'Healthcare · Prisons', 'Defence · Power & Energy · Mining', 'Connected Manufacturing · Warehousing'] }
         ] },
       { name: 'AndPayments', focus: 'Payment instruments, infrastructure and compliance', site: 'andpayments.com', url: '',
         about: 'Connecting every payment possibility: payment instruments, infrastructure, intelligence and compliance solutions that help businesses build, connect and scale financial products.',
