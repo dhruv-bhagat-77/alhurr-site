@@ -16,6 +16,7 @@ Static site, no build step. Each design lives in its own folder:
 | /ascent/ | Ascent — Light scroll-travel 3D: the camera circles up a white tower through morning clouds, one floating platform per section. |
 | /corniche/ | Corniche — Light, ultra-smooth scroll-travel 3D: glide along pearl dunes and turquoise lagoons past six island stops, the 3D always on the right. |
 | /cirrus/ | Cirrus — Glide above a sea of 3D clouds past floating islands with realistic glossy and metal finishes — with a Day, Sunset and Night theme switch. |
+| /nimbus/ | Nimbus — Cirrus refined: finely rounded, realistic satin objects with smooth edges, softer shadows and the gentlest transitions — with a Day, Sunset and Night switch. |
 
 ## Deploy to Vercel
 Put these files at the **top level** of the repository (so `index.html` and `vercel.json` sit in the root),

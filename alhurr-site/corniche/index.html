@@ -351,10 +351,12 @@ class Component extends DCLogic {
     const progress = () => {
       const secs = Array.prototype.slice.call(document.querySelectorAll('[data-scene]'));
       if (!secs.length) return 0;
-      const m = window.innerHeight * 0.5, cs = secs.map((s) => { const r = s.getBoundingClientRect(); return r.top + Math.min(r.height, window.innerHeight) / 2; });
-      if (m <= cs[0]) return 0;
-      for (let k = 0; k < cs.length - 1; k++) if (m < cs[k + 1]) { const f = Math.max(0, Math.min(1, (m - cs[k]) / Math.max(1, cs[k + 1] - cs[k]))); return k + f * f * f * (f * (f * 6 - 15) + 10); }
-      return cs.length - 1;
+      // hold each stop while its section fills the screen; travel only in the gap between sections
+      const vh = window.innerHeight, m = vh * 0.5, gap = Math.max(0, document.documentElement.scrollHeight - vh - window.scrollY), lim = m + gap;
+      const A = [], Bv = []; secs.forEach((s) => { const r = s.getBoundingClientRect(), hh = Math.min(r.height, vh) / 2; A.push(Math.min(r.top + hh, lim)); Bv.push(Math.min(r.bottom - hh, lim)); });
+      if (m <= A[0]) return 0;
+      for (let k = 0; k < secs.length; k++) { if (m >= A[k] && m <= Math.max(A[k], Bv[k])) return k; if (k < secs.length - 1 && m > Math.max(A[k], Bv[k]) && m < A[k + 1]) { const b0 = Math.max(A[k], Bv[k]), f = Math.max(0, Math.min(1, (m - b0) / Math.max(1, A[k + 1] - b0))); return k + f * f * f * (f * (f * 6 - 15) + 10); } }
+      return secs.length - 1;
     };
     const v3 = new T3.Vector3(), lk = new T3.Vector3(), tA = new T3.Vector3(), tB = new T3.Vector3(), tg = new T3.Vector3(), clock = new T3.Clock(); let lw = 0, lh = 0, off = SIDE[0];
     const frame = () => {
