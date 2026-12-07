@@ -143,8 +143,8 @@ a{color:#6200EE;text-decoration:none}a:hover{color:#3D0099}
 <sc-for list="{{ planets }}" as="p" hint-placeholder-count="6">
 <div style="position:absolute;left:0;top:0;transform-style:preserve-3d;animation:l-arm 36s {{ p.dl }} linear infinite">
 <div style="position:absolute;left:330px;top:0;transform-style:preserve-3d">
-<div style="transform-style:preserve-3d;animation:l-cnt 36s {{ p.dl }} linear infinite">
-<div style="transform:rotateX(-64deg) translate(-50%,-80%);display:flex;flex-direction:column;align-items:center;gap:10px;width:170px">
+<div style="position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;animation:l-cnt 36s {{ p.dl }} linear infinite">
+<div style="position:absolute;left:0;top:0;transform-origin:0 0;transform:rotateX(-64deg) translate(-50%,-48px);display:flex;flex-direction:column;align-items:center;gap:10px;width:170px">
 <div style="width:96px;height:96px;border-radius:50%;background:{{ p.orb }};box-shadow:0 0 40px {{ p.glow }};display:flex;align-items:center;justify-content:center;color:{{ p.fg }}"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.p }}"></path></svg></div>
 <p style="margin:0;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-size:14px;font-weight:700;text-align:center;white-space:nowrap">{{ p.t }}</p>
 </div></div></div></div>
