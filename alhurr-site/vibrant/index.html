@@ -6,6 +6,7 @@
 <title>Alhurr Intelligent Systems — Vibrant</title>
 <meta name="description" content="Alhurr Intelligent Systems — AI research, software design and six specialist group companies, from Abu Dhabi.">
 <link rel="icon" type="image/png" href="../assets/mark.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
@@ -27,10 +28,7 @@ a{color:#04DAC6;text-decoration:none}a:hover{color:#7DF3E6}
 .st{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}.st:hover{transform:translateY(-10px) translateZ(30px);box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px rgba(4,218,198,.45)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:860px){.h1{font-size:50px!important}.h2{font-size:36px!important}.mega{font-size:64px!important}.cpanel{max-width:none!important}}
-/* responsive */
-@media (max-width:960px){[id]{scroll-margin-top:140px}.nav-links{display:flex!important;order:3;flex:1 0 100%;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;font-size:14px!important;margin-top:-4px}.nav-links::-webkit-scrollbar{display:none}.nav-links>a{flex:none}.nav-links{gap:24px!important}}
-@media (max-width:480px){.h1{font-size:40px!important}.h2{font-size:30px!important}.mega{font-size:48px!important}}
+@media (max-width:860px){.nav-links{display:none!important}.h1{font-size:50px!important}.h2{font-size:36px!important}.mega{font-size:64px!important}.cpanel{max-width:none!important}}
 </style>
 </head>
 <body>
@@ -491,10 +489,6 @@ class Component extends DCLogic {
         ['Agriculture', ['Agrogate', 'Agrogate Finance', 'Croptrack', 'Farmlive', 'Recloud']],
         ['Resource & logistics', ['Nirikshak', 'Eargo', 'Veintex', 'Trackous', 'Portvein', 'Samarth', 'Dairynex']],
         ['Technology', ['Advance Analytics', 'AI / ML', 'Automatic Payments', 'Blockchain', 'Cloud Technology', 'Edge Computing', 'Geospatial Engineering', 'IoT & Machine to Machine', 'User Experience']]]],
-      ['Metafusion', 'Vision AI · fuseNETS', [
-        ['Platform & transportation', ['fuseNETS', 'Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports']],
-        ['Digital cities & buildings', ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses', 'Smart Retail', 'IT Parks', 'Healthcare', 'Prisons']],
-        ['Critical infrastructure & Industry 4.0', ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics']]]],
       ['ImmensysTech', 'Industrial-grade hardware', [
         ['Utility automation', ['AstroNode', 'PrismEdge']],
         ['Mobility & transport', ['VoyageEdge', 'VoyagePulse']],
@@ -508,6 +502,10 @@ class Component extends DCLogic {
       ['MaxSapient', 'Aviation & manufacturing AI', [
         ['Airside & cargo', ['AeroTurn 360', 'ULD-IMS', 'CBOS']],
         ['Airport operations', ['CurbFlow AI', 'Total Airport Management', 'AODB']]]],
+      ['Metafusion', 'Vision AI · fuseNETS', [
+        ['Platform & transportation', ['fuseNETS', 'Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports']],
+        ['Digital cities & buildings', ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses', 'Smart Retail', 'IT Parks', 'Healthcare', 'Prisons']],
+        ['Critical infrastructure & Industry 4.0', ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics']]]],
       ['AndPayments', 'Payments & fintech', [
         ['Payment products', ['PPI', 'AndBite', 'AndBiz', 'AndPay']],
         ['Intelligence & compliance', ['APAAR', 'AndGRC']]]]

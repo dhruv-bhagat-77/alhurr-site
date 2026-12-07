@@ -6,6 +6,7 @@
 <title>Alhurr Intelligent Systems — Home</title>
 <meta name="description" content="Alhurr Intelligent Systems — AI research, software design and six specialist group companies, from Abu Dhabi.">
 <link rel="icon" type="image/png" href="../assets/mark.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;700;800&amp;display=swap" rel="stylesheet">
 <style>
@@ -31,10 +32,7 @@ a{color:#04DAC6;text-decoration:none}a:hover{color:#7DF3E6}
 .btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(98,0,238,.6)}
 .orbit:hover .ring{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
-@media (max-width:760px){.h1{font-size:44px!important}.h2{font-size:32px!important}.orbit{zoom:.62}}
-/* responsive */
-@media (max-width:960px){[id]{scroll-margin-top:140px}.nav-links{display:flex!important;order:3;flex:1 0 100%;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;font-size:14px!important;margin-top:-4px}.nav-links::-webkit-scrollbar{display:none}.nav-links>a{flex:none}.nav-links{gap:24px!important}}
-@media (max-width:480px){.h1{font-size:38px!important}.h2{font-size:28px!important}.orbit{zoom:.4}}
+@media (max-width:760px){.nav-links{display:none!important}.h1{font-size:44px!important}.h2{font-size:32px!important}.ring{transform:scale(.62) rotateX(-12deg)}}
 </style>
 </head>
 <body>
@@ -367,13 +365,6 @@ class Component extends DCLogic {
           { h: 'Resource & logistics', items: ['Nirikshak', 'Eargo', 'Veintex', 'Trackous', 'Portvein', 'Samarth', 'Dairynex'] },
           { h: 'Technology', items: ['Advance Analytics · AI/ML', 'Automatic Payments · Blockchain', 'Cloud · Edge Computing', 'Geospatial · IoT & M2M', 'User Experience'] }
         ] },
-      { name: 'Metafusion', focus: 'Vision AI for critical environments', site: 'nextmetalabs.com', url: 'https://nextmetalabs.com/',
-        about: 'Home of fuseNETS, where vision models are researched, built and deployed across transport, cities, buildings and industry.',
-        groups: [
-          { h: 'Intelligent transportation', items: ['Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports'] },
-          { h: 'Digital cities & buildings', items: ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses & Retail', 'IT Parks, Healthcare & Prisons'] },
-          { h: 'Critical infrastructure & Industry 4.0', items: ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics'] }
-        ] },
       { name: 'ImmensysTech', focus: 'Industrial-grade hardware for real-world operations', site: 'immensystech.com', url: '',
         about: 'Engineered for real-world impact: industrial-grade devices for utilities, mobility, edge intelligence, urban infrastructure and customer interaction, built for places where operations never stop.',
         groups: [
@@ -395,6 +386,13 @@ class Component extends DCLogic {
         groups: [
           { h: 'Airside & cargo', items: ['AeroTurn 360 — vision-based turnaround tracking', 'ULD-IMS — real-time container tracking & defect scanning', 'CBOS — 3D cargo build optimisation'] },
           { h: 'Airport operations', items: ['CurbFlow AI — landside digital twin', 'Total Airport Management — cross-domain cognitive hub', 'AODB — flight database with delay prediction'] }
+        ] },
+      { name: 'Metafusion', focus: 'Vision AI for critical environments', site: 'nextmetalabs.com', url: 'https://nextmetalabs.com/',
+        about: 'Home of fuseNETS, where vision models are researched, built and deployed across transport, cities, buildings and industry.',
+        groups: [
+          { h: 'Intelligent transportation', items: ['Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports'] },
+          { h: 'Digital cities & buildings', items: ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses & Retail', 'IT Parks, Healthcare & Prisons'] },
+          { h: 'Critical infrastructure & Industry 4.0', items: ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics'] }
         ] },
       { name: 'AndPayments', focus: 'Payments infrastructure, intelligence and compliance', site: 'andpayments.com', url: '',
         about: 'Connecting every payment possibility: payment instruments, infrastructure, intelligence and compliance solutions that help businesses build, connect and scale financial products.',

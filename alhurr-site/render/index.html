@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alhurr Intelligent Systems — Render</title>
+<meta name="description" content="Alhurr Intelligent Systems — AI research, software design and six specialist group companies, from Abu Dhabi.">
+<link rel="icon" type="image/png" href="../assets/mark.png">
+<script src="../assets/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070818}
+@keyframes tt-show{from{opacity:0;transform:translateY(24px) scale(.8);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}@keyframes tt-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.totop{animation:tt-show linear both;animation-timeline:scroll(root);animation-range:0px 480px}.totop .rg{animation:tt-ring linear both;animation-timeline:scroll(root)}.totop:hover .tti{transform:translateY(-3px)}.totop:hover{box-shadow:0 16px 40px rgba(98,0,238,.45)!important}
+a{color:#04DAC6;text-decoration:none}a:hover{color:#7DF3E6}
+@keyframes bp-up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}@keyframes bp-blink{0%,100%{opacity:1}50%{opacity:.25}}@keyframes bp-cue{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.pnl{position:relative;background:linear-gradient(rgba(10,11,34,.74),rgba(10,11,34,.74)) padding-box,linear-gradient(135deg,rgba(139,77,255,.75),rgba(4,218,198,.45) 50%,rgba(255,255,255,.08)) border-box;border:1px solid transparent;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:36px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pnl::before{content:'';position:absolute;left:24px;right:24px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#04DAC6,transparent)}
+.bw{display:inline-block;animation:bp-up .9s cubic-bezier(.2,.8,.2,1) both}
+@supports (animation-timeline:view()){.rv{animation:bp-up linear both;animation-timeline:view();animation-range:entry 0% entry 200px}}
+.row{transition:background .3s,transform .4s cubic-bezier(.2,.8,.2,1)}.row:hover{background:rgba(4,218,198,.08);transform:translateX(6px)}.row:hover .code{color:#081032!important;background:#04DAC6!important}
+.chip{transition:all .25s}.chip:hover{border-color:#04DAC6!important;color:#04DAC6!important;background:rgba(4,218,198,.08)!important}
+.btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(4,218,198,.35)}
+.nav a{color:#C9CCE4}.nav a:hover{color:#04DAC6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){.nav{display:none!important}.h1{font-size:44px!important}.h2{font-size:32px!important}.pnl{padding:24px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-tpl">
+<div style="font-family:'Alexandria',system-ui,sans-serif;color:#E8EAFB;background:#070818;overflow:clip">
+
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:30;background:rgba(7,8,24,.6);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)">
+<nav aria-label="Main" style="max-width:1280px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+<a href="#top" aria-label="Alhurr Intelligent Systems home" style="display:flex;align-items:center;gap:14px"><img src="../assets/logo-dark.png" alt="Alhurr Intelligent Systems" style="height:38px;width:auto"><span class="mono" style="font-size:11px;color:#04DAC6;border:1px solid rgba(4,218,198,.4);padding:4px 9px;border-radius:999px">3D · RENDER</span></a>
+<div class="nav mono" style="display:flex;gap:26px;font-size:13px;letter-spacing:.06em;text-transform:uppercase">
+<a href="#capabilities">Capabilities</a><a href="#group">Group</a><a href="#sectors">Sectors</a><a href="#process">Process</a><a href="#founder">Founder</a>
+</div>
+<a class="btn mono" href="#founder" style="background:#04DAC6;color:#081032;padding:12px 20px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;min-height:44px;box-sizing:border-box;display:flex;align-items:center">Let's build</a>
+</nav>
+</header>
+
+<div style="position:relative">
+<!-- sticky schematic stage -->
+<div aria-hidden="true" style="position:sticky;top:0;height:min(100vh,1100px);overflow:hidden;z-index:0;pointer-events:none;background:radial-gradient(50% 55% at 70% 50%,rgba(98,0,238,.28),rgba(7,8,24,0) 70%),radial-gradient(35% 40% at 72% 78%,rgba(4,218,198,.12),rgba(7,8,24,0) 70%)">
+<canvas ref="{{ setCanvas }}" style="position:absolute;inset:0;display:block;width:100%;height:100%"></canvas>
+<canvas ref="{{ setOverlay }}" style="position:absolute;inset:0;display:block;width:100%;height:100%"></canvas>
+</div>
+
+<div style="position:relative;z-index:1;margin-top:calc(-1 * min(100vh,1100px))">
+
+<!-- 01 HERO -->
+<section id="top" data-scene="0" style="min-height:min(100vh,980px);display:flex;align-items:center;padding:110px 28px 80px;box-sizing:border-box">
+<div style="max-width:1280px;margin:0 auto;width:100%">
+<div style="max-width:600px">
+<p class="mono bw" style="margin:0 0 22px;font-size:12px;letter-spacing:.16em;color:#04DAC6;text-transform:uppercase"><span style="display:inline-block;width:8px;height:8px;background:#04DAC6;margin-right:10px;animation:bp-blink 1.4s infinite"></span>Render 01 / 06 · Abu Dhabi, UAE</p>
+<h1 class="h1" style="margin:0;font-size:76px;line-height:1.02;font-weight:800;letter-spacing:-.03em">
+<span class="bw" style="animation-delay:.08s">Intelligence,</span><br><span class="bw" style="animation-delay:.2s">rendered</span><br><span class="bw" style="animation-delay:.32s"><span style="background:linear-gradient(90deg,#8B4DFF,#04DAC6);-webkit-background-clip:text;background-clip:text;color:transparent">real.</span></span>
+</h1>
+<p class="bw" style="animation-delay:.45s;margin:18px 0 0;font-size:24px;font-weight:300;color:#9AA0C8" dir="rtl" lang="ar">الحر للأنظمة الذكية</p>
+<p class="bw" style="animation-delay:.55s;margin:18px 0 0;max-width:520px;font-size:18px;line-height:1.7;font-weight:300;color:#C9CCE4">Alhurr Intelligent Systems designs AI and software for the UAE, and engineers it with six specialist group companies. Scroll through six photoreal 3D scenes — from the falcon to an exploded AI chip, a digital-twin city and a connected globe.</p>
+<div class="bw mono" style="animation-delay:.65s;margin-top:28px;display:grid;gap:0;max-width:420px;font-size:13px">
+<sc-for list="{{ specs }}" as="s" hint-placeholder-count="3"><div style="display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(201,204,228,.25)"><span style="color:#9AA0C8;text-transform:uppercase;letter-spacing:.08em">{{ s.k }}</span><span style="flex:1"></span><span style="color:#04DAC6;font-weight:700;font-size:16px">{{ s.v }}</span></div></sc-for>
+</div>
+<div class="bw" style="animation-delay:.75s;margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn mono" href="#capabilities" style="background:#04DAC6;color:#081032;padding:15px 24px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;min-height:44px;box-sizing:border-box">Explore in 3D</a>
+<a class="btn mono" href="#group" style="color:#E8EAFB;padding:15px 24px;border-radius:999px;font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(232,234,251,.35);min-height:44px;box-sizing:border-box">Six companies</a>
+</div>
+<p class="mono" style="margin:48px 0 0;font-size:12px;letter-spacing:.14em;color:#9AA0C8;text-transform:uppercase;display:flex;align-items:center;gap:10px"><span style="display:inline-block;animation:bp-cue 1.6s ease-in-out infinite">↓</span>Scroll to change the scene</p>
+</div>
+</div>
+</section>
+
+<!-- 02 CAPABILITIES -->
+<section id="capabilities" data-scene="1" style="min-height:min(100vh,980px);display:flex;align-items:center;padding:100px 28px;box-sizing:border-box">
+<div style="max-width:1280px;margin:0 auto;width:100%">
+<div class="pnl rv" style="max-width:580px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:.16em;color:#04DAC6;text-transform:uppercase">02 — Capabilities · Render: AI core</p>
+<h2 class="h2" style="margin:12px 0 0;font-size:42px;line-height:1.1;font-weight:700">Eight capabilities, one intelligent core.</h2>
+<p style="margin:12px 0 22px;font-size:15.5px;line-height:1.7;font-weight:300;color:#C9CCE4">Licensed for Innovation &amp; AI Research &amp; Consultancies, and Computer Systems &amp; Software Designing.</p>
+<sc-for list="{{ caps }}" as="c" hint-placeholder-count="8">
+<div class="row" style="display:flex;gap:16px;align-items:flex-start;padding:12px 10px;margin:0 -10px;border-top:1px solid rgba(201,204,228,.12)">
+<span class="code mono" style="flex:none;font-size:12px;font-weight:700;color:#04DAC6;border:1px solid rgba(4,218,198,.45);padding:4px 7px;border-radius:3px;transition:all .3s">{{ c.code }}</span>
+<div><p style="margin:0;font-size:16px;font-weight:600">{{ c.t }}</p><p style="margin:3px 0 0;font-size:13.5px;line-height:1.55;color:#AEB3D6;font-weight:300">{{ c.d }}</p></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 03 GROUP + FULL PORTFOLIO -->
+<section id="group" data-scene="2" style="min-height:min(100vh,980px);display:flex;align-items:center;padding:100px 28px;box-sizing:border-box">
+<div style="max-width:1280px;margin:0 auto;width:100%">
+<div class="pnl rv" style="max-width:640px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:.16em;color:#04DAC6;text-transform:uppercase">03 — Group network · {{ total }} items</p>
+<h2 class="h2" style="margin:12px 0 0;font-size:42px;line-height:1.1;font-weight:700">Six companies, wired as one system.</h2>
+<p style="margin:12px 0 10px;font-size:15.5px;line-height:1.7;font-weight:300;color:#C9CCE4">Every solution, product and technology across the Alhurr group.</p>
+<sc-for list="{{ cos }}" as="c" hint-placeholder-count="6">
+<div style="padding:20px 0 6px;border-top:1px solid rgba(201,204,228,.14);margin-top:12px">
+<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:#04DAC6;font-weight:700">{{ c.code }}</span><h3 style="margin:0;font-size:22px;font-weight:700">{{ c.name }}</h3><span style="font-size:13.5px;color:#9AA0C8;font-weight:300">{{ c.focus }}</span><span style="flex:1"></span><span class="mono" style="font-size:12px;color:#C9CCE4">{{ c.count }} ITEMS</span></div>
+<sc-for list="{{ c.groups }}" as="g" hint-placeholder-count="2">
+<p class="mono" style="margin:14px 0 8px;font-size:11px;letter-spacing:.14em;color:#B48CFF;text-transform:uppercase">{{ g.h }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4"><span class="chip mono" style="font-size:12px;padding:5px 9px;border:1px solid rgba(232,234,251,.16);border-radius:999px;color:#E8EAFB;background:rgba(255,255,255,.03)">{{ it }}</span></sc-for></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 04 SECTORS -->
+<section id="sectors" data-scene="3" style="min-height:min(100vh,980px);display:flex;align-items:center;padding:100px 28px;box-sizing:border-box">
+<div style="max-width:1280px;margin:0 auto;width:100%">
+<div class="pnl rv" style="max-width:580px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:.16em;color:#04DAC6;text-transform:uppercase">04 — Sectors · Render: Digital twin</p>
+<h2 class="h2" style="margin:12px 0 0;font-size:42px;line-height:1.1;font-weight:700">Drawn for the places the UAE runs on.</h2>
+<div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px">
+<sc-for list="{{ sectors }}" as="s" hint-placeholder-count="8">
+<div class="row" style="padding:14px;border:1px solid rgba(201,204,228,.14);border-radius:14px"><p class="mono" style="margin:0;font-size:11px;color:#04DAC6;letter-spacing:.1em">{{ s.code }}</p><p style="margin:6px 0 0;font-size:15.5px;font-weight:600">{{ s.t }}</p><p style="margin:3px 0 0;font-size:12.5px;color:#9AA0C8;font-weight:300">{{ s.co }}</p></div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 05 PROCESS -->
+<section id="process" data-scene="4" style="min-height:min(100vh,980px);display:flex;align-items:center;padding:100px 28px;box-sizing:border-box">
+<div style="max-width:1280px;margin:0 auto;width:100%">
+<div class="pnl rv" style="max-width:560px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:.16em;color:#04DAC6;text-transform:uppercase">05 — Process · Render: Delivery path</p>
+<h2 class="h2" style="margin:12px 0 22px;font-size:42px;line-height:1.1;font-weight:700">From first sketch to live system.</h2>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+<div class="row" style="display:flex;gap:16px;padding:12px 10px;margin:0 -10px;border-top:1px solid rgba(201,204,228,.12)"><span class="code mono" style="flex:none;font-size:12px;font-weight:700;color:#04DAC6;border:1px solid rgba(4,218,198,.45);padding:4px 7px;border-radius:3px;height:fit-content;transition:all .3s">{{ s.n }}</span><div><p style="margin:0;font-size:16px;font-weight:600">{{ s.t }}</p><p style="margin:3px 0 0;font-size:13.5px;line-height:1.55;color:#AEB3D6;font-weight:300">{{ s.d }}</p></div></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 06 FOUNDER + CONTACT -->
+<section id="founder" data-scene="5" style="min-height:min(100vh,980px);display:flex;align-items:center;padding:100px 28px;box-sizing:border-box">
+<div style="max-width:1280px;margin:0 auto;width:100%">
+<div class="pnl rv" style="max-width:600px">
+<p class="mono" style="margin:0;font-size:12px;letter-spacing:.16em;color:#04DAC6;text-transform:uppercase">06 — Founder · Ready for build</p>
+<div style="margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+<div style="position:relative;width:150px;height:170px;flex:none">
+<img src="../assets/founder.jpg" alt="Abdulla Abdulla, Founder of Alhurr Intelligent Systems" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block;filter:grayscale(.15)">
+<span aria-hidden="true" style="position:absolute;left:-8px;top:-8px;width:22px;height:22px;border-left:2px solid #04DAC6;border-top:2px solid #04DAC6"></span>
+<span aria-hidden="true" style="position:absolute;right:-8px;bottom:-8px;width:22px;height:22px;border-right:2px solid #04DAC6;border-bottom:2px solid #04DAC6"></span>
+</div>
+<div style="flex:1 1 220px"><p class="mono" style="margin:0;font-size:11px;letter-spacing:.14em;color:#9AA0C8;text-transform:uppercase">Founder &amp; Owner</p><h3 style="margin:6px 0 0;font-size:28px;font-weight:700">Abdulla Abdulla</h3><p style="margin:12px 0 0;font-size:16px;line-height:1.6;font-weight:300;color:#C9CCE4">“[FOUNDER'S MESSAGE — a short statement on Alhurr's vision for the UAE]”</p></div>
+</div>
+<div style="margin-top:30px;padding-top:26px;border-top:1px dashed rgba(201,204,228,.25)">
+<h2 class="h2" style="margin:0;font-size:40px;line-height:1.08;font-weight:800">Let's build <span style="color:#04DAC6">what's next.</span></h2>
+<p style="margin:12px 0 0;font-size:15.5px;line-height:1.7;font-weight:300;color:#C9CCE4">Bring us the challenge — we'll put the right specialists from across the Alhurr group on your project.</p>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+
+<footer style="position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.07);padding:28px;background:#070818">
+<div style="max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+<img src="../assets/logo-dark.png" alt="Alhurr Intelligent Systems" style="height:32px;width:auto">
+<p class="mono" style="margin:0;font-size:12px;color:#9AA0C8;letter-spacing:.06em">ABU DHABI, UNITED ARAB EMIRATES · © 2026 ALHURR INTELLIGENT SYSTEMS</p>
+</div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top" style="position:fixed;right:24px;bottom:24px;z-index:60;width:56px;height:56px;border-radius:50%;background:#04DAC6;color:#081032;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(15,21,59,.3);transition:box-shadow .3s"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="28" cy="28" r="25" fill="none" stroke="rgba(8,16,50,.2)" stroke-width="3"></circle><circle class="rg" cx="28" cy="28" r="25" fill="none" stroke="#081032" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-linecap="round"></circle></svg><svg class="tti" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:relative;transition:transform .3s"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></a>
+</div>
+</template>
+<script src="../vendor/preact.min.js"></script>
+<script src="../dc-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.setCanvas = (el) => { if (el) { this.cv = el; this.tryStart(); } else { this.stopSchematic(); this.cv = null; } };
+    this.setOverlay = (el) => { if (el) { this.ov = el; this.tryStart(); } else { this.ov = null; } };
+  }
+  componentDidMount() {
+    this.onNavClick = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      const el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      e.preventDefault();
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hdr = document.querySelector('header');
+      const offset = (hdr ? Math.max(0, hdr.getBoundingClientRect().bottom) : 80) + 20;
+      let sc = el.parentElement;
+      while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+      const behavior = reduce ? 'auto' : 'smooth';
+      if (sc && sc !== document.body) {
+        sc.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - offset), behavior });
+      } else {
+        const root = document.scrollingElement || document.documentElement;
+        const top = id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + root.scrollTop - offset);
+        window.scrollTo({ top, behavior });
+      }
+    };
+    document.addEventListener('click', this.onNavClick);
+  }  componentWillUnmount() { document.removeEventListener('click', this.onNavClick); this.stopSchematic(); }
+  tryStart() { if (this.cv && this.ov && !this.started) { this.started = true; this.startRender(); } }
+  stopSchematic() { this.dead = true; this.started = false; clearTimeout(this.waitT); cancelAnimationFrame(this.raf); if (this.onMove) window.removeEventListener('pointermove', this.onMove); }
+  startRender() {
+    const T3 = window.THREE;
+    if (!T3) { this.waitT = setTimeout(() => { if (!this.dead) this.startRender(); }, 150); return; }
+    this.dead = false;
+    const cv = this.cv, ov = this.ov, octx = ov.getContext('2d');
+    let renderer;
+    try { renderer = new T3.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return; }
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.outputEncoding = T3.sRGBEncoding; renderer.toneMapping = T3.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T3.PCFSoftShadowMap;
+    const scene = new T3.Scene(); scene.fog = new T3.Fog(0x070818, 10, 26);
+    const camera = new T3.PerspectiveCamera(34, 1, 0.1, 100); camera.position.set(0, 2.6, 9.6); camera.lookAt(0, 0.35, 0);
+    // studio environment for reflections
+    const pm = new T3.PMREMGenerator(renderer), env = new T3.Scene();
+    const room = new T3.Mesh(new T3.BoxGeometry(20, 12, 20), new T3.MeshBasicMaterial({ color: 0x05060f, side: T3.BackSide })); env.add(room);
+    const panel = (w, h, col, x, y, z, ry, rx) => { const m = new T3.Mesh(new T3.PlaneGeometry(w, h), new T3.MeshBasicMaterial({ color: col, side: T3.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); env.add(m); };
+    panel(8, 3, new T3.Color(2.2, 2.2, 2.5), 0, 5.8, 0, 0, Math.PI / 2); panel(3, 5, new T3.Color(1.4, 0.35, 3.4), -9.8, 1, 0, Math.PI / 2); panel(3, 5, new T3.Color(0.15, 2.4, 2.1), 9.8, 1, 2, -Math.PI / 2); panel(6, 2, new T3.Color(1, 1, 1.2), 0, 2, -9.8, 0);
+    scene.environment = pm.fromScene(env, 0.04).texture;
+    scene.add(new T3.HemisphereLight(0xc8ccff, 0x0b0d1c, 0.35));
+    const key = new T3.DirectionalLight(0xffffff, 1.55); key.position.set(4, 8, 5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30 }); key.shadow.bias = -0.0004; key.shadow.radius = 4; scene.add(key);
+    const rimV = new T3.PointLight(0x8b4dff, 2.2, 14, 1.6); rimV.position.set(-4.5, 2.5, -3); scene.add(rimV);
+    const rimA = new T3.PointLight(0x04dac6, 1.6, 12, 1.6); rimA.position.set(4.5, 1.2, -2.5); scene.add(rimA);
+    const floor = new T3.Mesh(new T3.PlaneGeometry(60, 60), new T3.MeshStandardMaterial({ color: 0x05061a, roughness: 0.82, metalness: 0.05, envMapIntensity: 0.15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -1.25; floor.receiveShadow = true; scene.add(floor);
+    const grid = new T3.GridHelper(36, 72, 0x2b2f72, 0x161a40); grid.position.y = -1.245; grid.material.transparent = true; grid.material.opacity = 0.28; scene.add(grid);
+    const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 4; return t; };
+    const glowTex = tex(256, 256, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(120,70,255,0.55)'); r.addColorStop(0.4, 'rgba(4,218,198,0.14)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+    const glow = new T3.Mesh(new T3.PlaneGeometry(7, 7), new T3.MeshBasicMaterial({ map: glowTex, transparent: true, blending: T3.AdditiveBlending, depthWrite: false })); glow.rotation.x = -Math.PI / 2; glow.position.y = -1.23; scene.add(glow);
+    const root = new T3.Group(); scene.add(root);
+    let seed = 5; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const phys = (c, o) => new T3.MeshPhysicalMaterial(Object.assign({ color: c, metalness: 0.25, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.9, transparent: true }, o || {}));
+    const basic = (c, o) => new T3.MeshBasicMaterial(Object.assign({ color: c, transparent: true }, o || {}));
+    const shadowy = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
+    const FAL = {"violet":[[[-0.994,0.979],[-0.657,0.361],[-0.216,0.257],[-0.419,-0.049],[-0.447,-0.123],[-0.453,-0.203],[-0.419,-0.314],[-0.046,-0.981],[0.501,0.023],[0.569,-0.013],[0.637,-0.03],[0.734,-0.024],[0.814,0.01],[0.876,0.063],[0.921,0.137],[0.941,0.226],[0.933,0.306],[0.863,0.259],[0.791,0.264],[-0.994,0.979]],[[0.7,0.936],[0.331,0.936],[0.274,0.921],[0.187,0.86],[0.081,0.7],[0.729,0.439],[0.996,0.931],[0.7,0.936]]],"aqua":[[[0.429,-0.513],[0.416,-0.523],[0.413,-0.583],[0.39,-0.654],[0.353,-0.706],[0.291,-0.753],[0.284,-0.766],[0.3,-0.776],[0.374,-0.781],[0.437,-0.807],[0.493,-0.854],[0.531,-0.904],[0.54,-0.904],[0.547,-0.897],[0.547,-0.854],[0.559,-0.797],[0.579,-0.754],[0.629,-0.696],[0.676,-0.66],[0.676,-0.649],[0.591,-0.639],[0.537,-0.619],[0.491,-0.587],[0.429,-0.513]],[[0.823,-0.61],[0.81,-0.614],[0.801,-0.654],[0.764,-0.706],[0.823,-0.727],[0.851,-0.756],[0.86,-0.756],[0.881,-0.697],[0.91,-0.663],[0.906,-0.656],[0.86,-0.644],[0.823,-0.61]],[[0.66,-0.261],[0.651,-0.261],[0.644,-0.271],[0.641,-0.317],[0.621,-0.369],[0.553,-0.44],[0.563,-0.45],[0.611,-0.453],[0.666,-0.476],[0.734,-0.541],[0.741,-0.534],[0.747,-0.477],[0.767,-0.431],[0.803,-0.39],[0.833,-0.369],[0.833,-0.357],[0.76,-0.344],[0.729,-0.33],[0.694,-0.304],[0.66,-0.261]]]};
+    const falconMeshes = (depth, vMat, aMat) => { const g = new T3.Group(); const mk = (p, m) => { const sh = new T3.Shape(p.map((q) => new T3.Vector2(q[0], -q[1]))); const geo = new T3.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: depth * 0.22, bevelSize: 0.035, bevelSegments: 4, curveSegments: 6 }); geo.translate(0, 0, -depth / 2); g.add(shadowy(new T3.Mesh(geo, m))); }; FAL.violet.forEach((p) => mk(p, vMat)); FAL.aqua.forEach((p) => mk(p, aMat)); return g; };
+    const G = [], LB = [], NAMES = ['FALCON MARK', 'AI CORE · EXPLODED', 'GROUP NETWORK', 'DIGITAL TWIN CITY', 'DELIVERY PATH', 'CONNECTED UAE'], ANIM = [];
+    const curvesTube = (a, b, lift, col, op) => { const mid = a.clone().add(b).multiplyScalar(0.5); mid.y += lift; const cur = new T3.QuadraticBezierCurve3(a, mid, b); return { cur, mesh: new T3.Mesh(new T3.TubeGeometry(cur, 48, 0.018, 8, false), basic(col, { opacity: op, blending: T3.AdditiveBlending, depthWrite: false })) }; };
+    const pulse = (col) => new T3.Mesh(new T3.SphereGeometry(0.045, 12, 12), basic(col, { blending: T3.AdditiveBlending, depthWrite: false }));
+    // 0 — extruded falcon
+    { const g = new T3.Group(); const f = falconMeshes(0.3, phys(0x6a1bff, { metalness: 0.35, roughness: 0.2 }), phys(0x04dac6, { emissive: 0x04dac6, emissiveIntensity: 0.45, metalness: 0.1, roughness: 0.18 })); f.scale.setScalar(1.38); f.position.y = 0.25; g.add(f);
+      const r1 = new T3.Mesh(new T3.TorusGeometry(2.25, 0.014, 8, 200), basic(0x04dac6, { blending: T3.AdditiveBlending })); r1.rotation.set(1.25, 0.2, 0); r1.position.y = 0.25; g.add(r1);
+      const r2 = new T3.Mesh(new T3.TorusGeometry(2.55, 0.01, 8, 200), basic(0x8b4dff, { blending: T3.AdditiveBlending, opacity: 0.8 })); r2.rotation.set(1.05, -0.5, 0); r2.position.y = 0.25; g.add(r2);
+      const sat = pulse(0xffffff); g.add(sat);
+      ANIM.push((t) => { f.rotation.y = Math.sin(t * 0.5) * 0.55; f.position.y = 0.25 + Math.sin(t * 1.1) * 0.08; r1.rotation.z = t * 0.25; r2.rotation.z = -t * 0.18; const a = t * 0.9; sat.position.set(Math.cos(a) * 2.25, 0.25 + Math.sin(a) * 2.25 * Math.cos(1.25) * 0.3, Math.sin(a) * 2.25 * 0.35); });
+      G.push(g); LB.push([{ p: new T3.Vector3(0.85, 1.3, 0), t: 'SPARK ARRAY ×3', dx: 70, dy: -40 }, { p: new T3.Vector3(-0.9, -0.5, 0), t: 'PRIMARY WING · EXTRUDED', dx: -90, dy: 40 }]); }
+    // 1 — exploded AI chip
+    { const g = new T3.Group();
+      const traces = tex(512, 512, (c, w, h) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.strokeStyle = '#04DAC6'; c.lineWidth = 3; for (let k = 0; k < 40; k++) { let x = rnd() * w, y = rnd() * h; c.beginPath(); c.moveTo(x, y); for (let s = 0; s < 4; s++) { if (s % 2) x += (rnd() - 0.5) * 220; else y += (rnd() - 0.5) * 220; c.lineTo(x, y); } c.stroke(); c.fillStyle = '#04DAC6'; c.beginPath(); c.arc(x, y, 5, 0, 6.3); c.fill(); } });
+      const dieTex = tex(256, 256, (c, w, h) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 3 ? 'rgba(4,218,198,.9)' : 'rgba(139,77,255,.95)'; c.fillRect(14 + i * 30, 14 + j * 30, 22, 22); } });
+      const pcb = shadowy(new T3.Mesh(new T3.BoxGeometry(2.7, 0.1, 2.7), new T3.MeshStandardMaterial({ color: 0x0f1446, roughness: 0.55, metalness: 0.3, emissive: 0x04dac6, emissiveMap: traces, emissiveIntensity: 0.55, transparent: true })));
+      const sub = new T3.Group(); sub.add(shadowy(new T3.Mesh(new T3.BoxGeometry(1.75, 0.08, 1.75), phys(0x2a0a6b, { roughness: 0.4 }))));
+      const pins = new T3.InstancedMesh(new T3.BoxGeometry(0.07, 0.035, 0.16), phys(0xd8b45a, { metalness: 1, roughness: 0.28 }), 48); let pi = 0; const M = new T3.Matrix4();
+      for (let s = 0; s < 4; s++) for (let j = 0; j < 12; j++) { const o = -0.77 + j * 0.14, r = 0.95; const x = s === 0 ? o : s === 1 ? r : s === 2 ? o : -r, z = s === 0 ? -r : s === 1 ? o : s === 2 ? r : o; M.makeRotationY(s % 2 ? Math.PI / 2 : 0); M.setPosition(x, -0.02, z); pins.setMatrixAt(pi++, M); }
+      pins.castShadow = true; sub.add(pins);
+      const die = shadowy(new T3.Mesh(new T3.BoxGeometry(1.0, 0.06, 1.0), new T3.MeshPhysicalMaterial({ color: 0x05060f, roughness: 0.12, metalness: 0.6, clearcoat: 1, emissive: 0xffffff, emissiveMap: dieTex, emissiveIntensity: 0.9, transparent: true })));
+      const ihs = new T3.Group(); ihs.add(shadowy(new T3.Mesh(new T3.BoxGeometry(1.85, 0.14, 1.85), phys(0xc4c8dc, { metalness: 1, roughness: 0.26, clearcoat: 0.5 }))));
+      const logo = falconMeshes(0.05, phys(0x6a1bff, { metalness: 0.4, roughness: 0.2 }), phys(0x04dac6, { emissive: 0x04dac6, emissiveIntensity: 0.5 })); logo.rotation.x = -Math.PI / 2; logo.scale.setScalar(0.62); logo.position.y = 0.1; ihs.add(logo);
+      g.add(pcb, sub, die, ihs); g.rotation.x = 0.12;
+      const base = [0, 0.1, 0.18, 0.3], ex = [-0.75, 0.05, 0.75, 1.5];
+      ANIM.push((t, lp) => { const e = lp * lp * (3 - 2 * lp); [pcb, sub, die, ihs].forEach((m, i) => { m.position.y = base[i] + (ex[i] - base[i]) * e; }); g.rotation.y = t * 0.18; ihs.rotation.y = Math.sin(t * 0.6) * 0.15 * e; });
+      G.push(g); LB.push([{ o: ihs, t: 'HEAT SPREADER', dx: 100, dy: -20 }, { o: die, t: 'AI / ML DIE', dx: 110, dy: 0 }, { o: sub, t: 'EDGE + IoT INTERPOSER', dx: -130, dy: 10 }, { o: pcb, t: 'VISION I/O BOARD', dx: 110, dy: 30 }]); }
+    // 2 — group network
+    { const g = new T3.Group(), co = ['Amnex', 'ImmensysTech', 'Kridanex', 'MaxSapient', 'Metafusion', 'AndPayments'], cc = [0x4d86ff, 0x9bfff0, 0x8b4dff, 0xc9a6ff, 0x04dac6, 0xffffff], lb = [];
+      const core = shadowy(new T3.Mesh(new T3.SphereGeometry(0.62, 64, 64), phys(0x6a1bff, { metalness: 0.3, roughness: 0.15 }))); g.add(core);
+      const ring = new T3.Mesh(new T3.TorusGeometry(0.95, 0.028, 16, 120), phys(0x04dac6, { emissive: 0x04dac6, emissiveIntensity: 0.8 })); ring.rotation.x = Math.PI / 2.4; g.add(ring);
+      const mini = falconMeshes(0.12, phys(0xffffff, { metalness: 0.5, roughness: 0.2 }), phys(0x04dac6, { emissive: 0x04dac6, emissiveIntensity: 0.6 })); mini.scale.setScalar(0.35); mini.position.z = 0.6; g.add(mini);
+      const flows = [];
+      for (let k = 0; k < 6; k++) { const t = k / 6 * Math.PI * 2, p = new T3.Vector3(Math.cos(t) * 2.4, Math.sin(t * 2) * 0.55, Math.sin(t) * 2.4);
+        const node = shadowy(new T3.Mesh(new T3.CylinderGeometry(0.34, 0.34, 0.22, 6), phys(cc[k], { metalness: 0.45, roughness: 0.2 }))); node.position.copy(p); node.rotation.x = Math.PI / 2; node.lookAt(0, p.y, 0); g.add(node);
+        const tb = curvesTube(new T3.Vector3(0, 0, 0), p, 0.7, 0x04dac6, 0.55); g.add(tb.mesh); const pu = pulse(0xffffff); g.add(pu); flows.push({ cur: tb.cur, pu, off: k / 6 });
+        lb.push({ o: node, t: co[k].toUpperCase(), dx: Math.cos(t) > 0 ? 60 : -60, dy: -30 }); }
+      ANIM.push((t) => { g.rotation.y = t * 0.15; ring.rotation.z = t * 0.6; mini.rotation.y = -t * 0.15; flows.forEach((f) => f.pu.position.copy(f.cur.getPoint(((t * 0.35 + f.off) % 1)))); });
+      G.push(g); LB.push(lb); }
+    // 3 — digital twin city
+    { const g = new T3.Group(), lb = [];
+      const plate = shadowy(new T3.Mesh(new T3.BoxGeometry(5, 0.14, 5), new T3.MeshStandardMaterial({ color: 0x0d1030, roughness: 0.6, metalness: 0.3, transparent: true }))); plate.position.y = -0.95; g.add(plate);
+      const win = tex(64, 128, (c, w, h) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); for (let y = 4; y < h; y += 9) for (let x = 4; x < w; x += 10) { const r = rnd(); c.fillStyle = r < 0.35 ? '#04DAC6' : r < 0.55 ? '#ffffff' : r < 0.62 ? '#8B4DFF' : '#000'; c.fillRect(x, y, 6, 5); } });
+      let tallest = null, th = 0;
+      for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { if ((i >= 1 && j >= 1) || (j === 2 && i <= 0)) continue; const h = 0.35 + rnd() * (i === 0 && j === -1 ? 2.2 : 1.4), wd = 0.5 + rnd() * 0.25;
+        const m = new T3.MeshStandardMaterial({ color: 0x1a1e46, roughness: 0.35, metalness: 0.6, emissive: 0xffffff, emissiveMap: win, emissiveIntensity: 0.6, transparent: true });
+        const b = shadowy(new T3.Mesh(new T3.BoxGeometry(wd, h, wd), m)); b.position.set(i * 0.92, -0.88 + h / 2, j * 0.92); g.add(b); if (h > th) { th = h; tallest = b; } }
+      const stad = shadowy(new T3.Mesh(new T3.TorusGeometry(0.62, 0.16, 16, 48), phys(0xd8dcf0, { metalness: 0.6, roughness: 0.3 }))); stad.rotation.x = Math.PI / 2; stad.position.set(1.4, -0.74, 1.4); g.add(stad);
+      const field = new T3.Mesh(new T3.CylinderGeometry(0.5, 0.5, 0.04, 40), phys(0x04dac6, { emissive: 0x04dac6, emissiveIntensity: 0.4, roughness: 0.6 })); field.position.set(1.4, -0.86, 1.4); g.add(field);
+      const rw = new T3.Mesh(new T3.BoxGeometry(3.4, 0.02, 0.42), new T3.MeshStandardMaterial({ color: 0x171a3c, roughness: 0.7, transparent: true })); rw.position.set(-0.5, -0.87, 2.1); g.add(rw);
+      for (let k = 0; k < 9; k++) { const d = new T3.Mesh(new T3.BoxGeometry(0.18, 0.025, 0.04), basic(0xffffff)); d.position.set(-2 + k * 0.38, -0.855, 2.1); g.add(d); }
+      const twin = new T3.LineSegments(new T3.EdgesGeometry(tallest.geometry), new T3.LineBasicMaterial({ color: 0x04dac6, transparent: true })); twin.position.copy(tallest.position); twin.position.y += th + 0.35; twin.scale.setScalar(0.9); g.add(twin);
+      const cars = []; for (let k = 0; k < 12; k++) { const c = new T3.Mesh(new T3.BoxGeometry(0.12, 0.05, 0.07), basic(k % 3 ? 0x04dac6 : 0xffffff)); c.userData = { lane: k % 2, off: rnd() }; g.add(c); cars.push(c); }
+      const plane = falconMeshes(0.06, phys(0xffffff, { metalness: 0.5 }), phys(0x04dac6, { emissive: 0x04dac6, emissiveIntensity: 0.6 })); plane.scale.setScalar(0.22); g.add(plane);
+      ANIM.push((t) => { g.rotation.y = -0.55 + Math.sin(t * 0.12) * 0.35; twin.rotation.y = t * 0.6; cars.forEach((c) => { const u = (t * 0.12 + c.userData.off) % 1; if (c.userData.lane) c.position.set(-2.3 + u * 4.6, -0.86, -0.46); else c.position.set(0.46, -0.86, 2.3 - u * 4.6); c.rotation.y = c.userData.lane ? 0 : Math.PI / 2; }); const u = (t * 0.08) % 1; plane.position.set(-2.4 + u * 4.8, -0.6 + u * 1.8, 2.1); plane.rotation.set(0, 0, 0.25); });
+      lb.push({ o: twin, t: 'DIGITAL TWIN · LIVE', dx: 90, dy: -30 }, { o: stad, t: 'SMART STADIUM', dx: 90, dy: 20 }, { o: rw, t: 'AIRPORT / CARGO', dx: -110, dy: 30 });
+      G.push(g); LB.push(lb); }
+    // 4 — delivery path
+    { const g = new T3.Group(), lb = [], nm = ['DISCOVER', 'DESIGN', 'BUILD', 'DEPLOY', 'EVOLVE'], pts = [], discs = [];
+      for (let k = 0; k < 5; k++) { const a = -0.6 + k * 1.25, p = new T3.Vector3(Math.cos(a) * 1.9, -0.75 + k * 0.5, Math.sin(a) * 1.9); pts.push(p);
+        const col = new T3.Color(0x8b4dff).lerp(new T3.Color(0x04dac6), k / 4);
+        const d = shadowy(new T3.Mesh(new T3.CylinderGeometry(0.52, 0.52, 0.16, 64), phys(col, { metalness: 0.35, roughness: 0.18, emissive: col, emissiveIntensity: 0.05 }))); d.position.copy(p); g.add(d); discs.push(d);
+        const top = new T3.Mesh(new T3.TorusGeometry(0.4, 0.015, 8, 64), basic(0xffffff, { blending: T3.AdditiveBlending })); top.rotation.x = Math.PI / 2; top.position.copy(p); top.position.y += 0.09; g.add(top);
+        lb.push({ o: d, t: '0' + (k + 1) + ' ' + nm[k], dx: Math.cos(a) > 0 ? 80 : -80, dy: -18 }); }
+      const path = new T3.CatmullRomCurve3(pts.concat([pts[0].clone().setY(1.6)]), false, 'catmullrom', 0.4);
+      g.add(new T3.Mesh(new T3.TubeGeometry(path, 160, 0.03, 10, false), phys(0x04dac6, { emissive: 0x04dac6, emissiveIntensity: 0.7, roughness: 0.3 })));
+      const pu = pulse(0xffffff); pu.scale.setScalar(1.6); g.add(pu);
+      ANIM.push((t) => { g.rotation.y = t * 0.12; pu.position.copy(path.getPoint((t * 0.12) % 1)); const act = Math.floor((t * 0.6) % 5); discs.forEach((d, i) => { d.material.emissiveIntensity = i === act ? 0.55 : 0.05; d.rotation.y = t * 0.4 + i; }); });
+      G.push(g); LB.push(lb); }
+    // 5 — connected globe
+    { const g = new T3.Group(), R = 1.65, lb = [];
+      const v = (lat, lon, r) => { const ph = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180; return new T3.Vector3(-r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)); };
+      g.add(shadowy(new T3.Mesh(new T3.SphereGeometry(R, 96, 96), phys(0x0a0f38, { metalness: 0.2, roughness: 0.45, envMapIntensity: 0.35, clearcoat: 0.6 }))));
+      const N = 2200, pos = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), t = i * 2.399963; pos[i * 3] = Math.cos(t) * r * R * 1.004; pos[i * 3 + 1] = y * R * 1.004; pos[i * 3 + 2] = Math.sin(t) * r * R * 1.004; }
+      const pg = new T3.BufferGeometry(); pg.setAttribute('position', new T3.BufferAttribute(pos, 3)); g.add(new T3.Points(pg, new T3.PointsMaterial({ color: 0x04dac6, size: 0.025, transparent: true, opacity: 0.85 })));
+      g.add(new T3.Mesh(new T3.SphereGeometry(R * 1.1, 64, 64), basic(0x5a3cff, { opacity: 0.1, side: T3.BackSide, blending: T3.AdditiveBlending, depthWrite: false })));
+      const hq = v(24.45, 54.38, R), cities = [[51.5, -0.1], [19.1, 72.9], [1.35, 103.8], [24.7, 46.7], [30.0, 31.2], [35.7, 139.7], [40.7, -74.0], [-1.3, 36.8]], flows = [];
+      cities.forEach((c, i) => { const b = v(c[0], c[1], R), mid = hq.clone().add(b).normalize().multiplyScalar(R * (1.15 + hq.distanceTo(b) * 0.18)); const cur = new T3.QuadraticBezierCurve3(hq, mid, b); g.add(new T3.Mesh(new T3.TubeGeometry(cur, 48, 0.011, 6, false), basic(i % 2 ? 0x8b4dff : 0x04dac6, { opacity: 0.9, blending: T3.AdditiveBlending, depthWrite: false }))); const pu = pulse(0xffffff); g.add(pu); flows.push({ cur, pu, off: i / cities.length });
+        const dot = new T3.Mesh(new T3.SphereGeometry(0.035, 10, 10), basic(0x04dac6)); dot.position.copy(b); g.add(dot); });
+      const hqM = new T3.Mesh(new T3.SphereGeometry(0.075, 16, 16), basic(0xffffff)); hqM.position.copy(hq); g.add(hqM);
+      const hqR = new T3.Mesh(new T3.RingGeometry(0.1, 0.13, 32), basic(0x04dac6, { side: T3.DoubleSide, blending: T3.AdditiveBlending })); hqR.position.copy(hq.clone().multiplyScalar(1.01)); hqR.lookAt(hq.clone().multiplyScalar(2)); g.add(hqR);
+      g.rotation.set(0.35, -2.55, 0);
+      ANIM.push((t) => { g.rotation.y = -2.55 + Math.sin(t * 0.18) * 0.6; flows.forEach((f) => f.pu.position.copy(f.cur.getPoint((t * 0.3 + f.off) % 1))); const s = 1 + ((t * 0.8) % 1) * 2.2; hqR.scale.setScalar(s); hqR.material.opacity = 1 - ((t * 0.8) % 1); });
+      lb.push({ o: hqM, t: 'ABU DHABI · HQ', dx: 90, dy: -40 }); G.push(g); LB.push(lb); }
+    // materials per scene for fading
+    const MATS = G.map((g) => { const s = new Set(); g.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.transparent = true; if (m.userData.op === undefined) m.userData.op = m.opacity; s.add(m); }); }); return Array.from(s); });
+    G.forEach((g) => { g.userData.base = g.position.clone(); root.add(g); });
+    let pc = 0, mx = 0, my = 0, tmx = 0, tmy = 0, lp = 0;
+    this.onMove = (e) => { tmx = e.clientX / window.innerWidth - 0.5; tmy = e.clientY / window.innerHeight - 0.5; };
+    window.addEventListener('pointermove', this.onMove);
+    const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10));
+    const progress = () => {
+      const secs = Array.prototype.slice.call(document.querySelectorAll('[data-scene]'));
+      if (!secs.length) return [0, 0];
+      const m = window.innerHeight * 0.5, tops = secs.map((s) => s.getBoundingClientRect().top);
+      let i = 0; for (let k = 0; k < tops.length; k++) if (tops[k] <= m) i = k;
+      const nextTop = i + 1 < tops.length ? tops[i + 1] : tops[i] + secs[i].offsetHeight;
+      const f = Math.max(0, Math.min(1, (m - tops[i]) / Math.max(1, nextTop - tops[i])));
+      return [i >= tops.length - 1 ? tops.length - 1 : i + ease((f - 0.55) / 0.45), f];
+    };
+    const v3 = new T3.Vector3(), clock = new T3.Clock();
+    let lw = 0, lh = 0;
+    const frame = () => {
+      if (this.dead) return;
+      this.raf = requestAnimationFrame(frame);
+      const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+      const wide = w >= 900;
+      if (w !== lw || h !== lh) { lw = w; lh = h; renderer.setSize(w, h, false); camera.aspect = w / h; if (wide) camera.setViewOffset(w, h, -w * 0.19, 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix();
+        const d = Math.min(2, window.devicePixelRatio || 1); ov.width = Math.round(w * d); ov.height = Math.round(h * d); octx.setTransform(d, 0, 0, d, 0, 0); }
+      const t = reduce ? 0 : clock.getElapsedTime();
+      const [pt, f] = progress(); pc += (pt - pc) * (reduce ? 1 : 0.07); lp += ((Math.round(pc) === 1 ? Math.min(1, f * 1.8) : 0) - lp) * 0.08;
+      mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+      root.rotation.y = mx * 0.45; root.rotation.x = my * 0.12;
+      G.forEach((g, i) => { const wgt = ease(Math.max(0, 1 - Math.abs(pc - i) * 1.35)); g.visible = wgt > 0.005; if (!g.visible) return;
+        const dir = i > pc ? -1 : 1; g.position.set(g.userData.base.x, g.userData.base.y + (1 - wgt) * 1.4 * dir, g.userData.base.z); g.scale.setScalar(0.72 + 0.28 * wgt);
+        MATS[i].forEach((m) => { m.opacity = m.userData.op * wgt; m.depthWrite = wgt > 0.9 && m.blending !== T3.AdditiveBlending; });
+        ANIM[i](t, lp); });
+      glow.material.opacity = 0.6 + Math.sin(t * 1.2) * 0.12;
+      renderer.render(scene, camera);
+      // overlay labels + readout
+      octx.clearRect(0, 0, w, h);
+      octx.font = '500 11px "JetBrains Mono", ui-monospace, monospace'; octx.textBaseline = 'middle';
+      for (let k = 0; k < G.length; k++) {
+        const al = Math.max(0, 1 - Math.abs(pc - k) * 2.6) * (wide ? 1 : 0.7); if (al < 0.02) continue;
+        for (const l of LB[k]) {
+          if (l.o) l.o.getWorldPosition(v3); else { v3.copy(l.p); G[k].localToWorld(v3); }
+          v3.project(camera); if (v3.z > 1) continue;
+          const ax = (v3.x * 0.5 + 0.5) * w, ay = (-v3.y * 0.5 + 0.5) * h, tx = ax + l.dx, ty = Math.max(84, Math.min(h - 24, ay + l.dy)), tw = octx.measureText(l.t).width, bw = tw + 18;
+          const bx = Math.max(8, Math.min(w - bw - 8, l.dx < 0 ? tx - bw : tx));
+          octx.strokeStyle = 'rgba(220,224,255,' + 0.6 * al + ')'; octx.lineWidth = 1; octx.beginPath(); octx.moveTo(ax, ay); octx.lineTo(l.dx < 0 ? bx + bw : bx, ty); octx.stroke();
+          octx.fillStyle = 'rgba(4,218,198,' + al + ')'; octx.beginPath(); octx.arc(ax, ay, 3.4, 0, 6.2832); octx.fill();
+          octx.strokeStyle = 'rgba(4,218,198,' + 0.45 * al + ')'; octx.beginPath(); octx.arc(ax, ay, 8 + Math.sin(t * 3) * 2, 0, 6.2832); octx.stroke();
+          octx.fillStyle = 'rgba(12,13,38,' + 0.82 * al + ')'; octx.strokeStyle = 'rgba(255,255,255,' + 0.18 * al + ')';
+          octx.beginPath(); octx.roundRect ? octx.roundRect(bx, ty - 12, bw, 24, 12) : octx.rect(bx, ty - 12, bw, 24); octx.fill(); octx.stroke();
+          octx.fillStyle = 'rgba(255,255,255,' + al + ')'; octx.textAlign = 'left'; octx.fillText(l.t, bx + 9, ty + 0.5);
+        }
+      }
+      if (wide) { const k = Math.round(pc), rx = w - 300, ry = h - 70; octx.textAlign = 'left'; octx.fillStyle = 'rgba(4,218,198,.95)'; octx.fillText('RENDER 0' + (k + 1) + ' / 06 — ' + NAMES[k], rx, ry); for (let j = 0; j < 6; j++) { octx.fillStyle = j === k ? 'rgba(4,218,198,.95)' : 'rgba(220,224,255,.22)'; octx.fillRect(rx + j * 24, ry + 16, 18, 3); } }
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+  renderVals() {
+    const caps = [
+      ['C-01', 'AI & Machine Learning', 'Models that predict, classify and recommend — deployed where decisions happen.'],
+      ['C-02', 'Computer Vision', 'Cameras that understand safety, traffic, crowds, assets and defects in real time.'],
+      ['C-03', 'Digital Twins', 'Live virtual replicas of venues, airports and cities to simulate before acting.'],
+      ['C-04', 'IoT & Edge Computing', 'Connected sensors and machine-to-machine systems processing data at the source.'],
+      ['C-05', 'Advanced Analytics', 'Command centres and decision intelligence in one clear view.'],
+      ['C-06', 'Geospatial Engineering', 'Location intelligence for fleets, farms, infrastructure and planning.'],
+      ['C-07', 'Cloud, Payments & Blockchain', 'Cloud-native platforms, automatic payments and trusted records.'],
+      ['C-08', 'Software & Experience Design', 'Products and systems designed around the people who use them.']
+    ].map((c) => ({ code: c[0], t: c[1], d: c[2] }));
+    const C = [
+      ['Amnex', 'Mobility · Smart city · Agriculture · Logistics', [
+        ['Mobility', ['Locomate', 'Locomate – AVLS', 'Locomate – DMS', 'Locomate – PIS', 'Locomate – P&S', 'Locomate – IMS', 'Syncnex', 'Rapidgo', 'XUP', 'Elbtros']],
+        ['Smart city', ['Outline', 'Spectator', 'IION', 'Ecokeeper', 'Spotlock']],
+        ['Agriculture', ['Agrogate', 'Agrogate Finance', 'Croptrack', 'Farmlive', 'Recloud']],
+        ['Resource & logistics', ['Nirikshak', 'Eargo', 'Veintex', 'Trackous', 'Portvein', 'Samarth', 'Dairynex']],
+        ['Technology', ['Advance Analytics', 'AI / ML', 'Automatic Payments', 'Blockchain', 'Cloud Technology', 'Edge Computing', 'Geospatial Engineering', 'IoT & Machine to Machine', 'User Experience']]]],
+      ['ImmensysTech', 'Industrial-grade hardware', [
+        ['Utility automation', ['AstroNode', 'PrismEdge']], ['Mobility & transport', ['VoyageEdge', 'VoyagePulse']], ['Edge intelligence', ['VertexNode']], ['Urban infrastructure', ['RayLink', 'NovaControl']], ['Customer interaction', ['AuraBox']]]],
+      ['Kridanex', 'Sports intelligence', [
+        ['Athletes & performance', ['Athlete Intelligence Platform', 'Sports Assessment & Analytics', 'Sporting Events & Fitness Competitions', 'Games Management System']],
+        ['Venues & operations', ['Smart Stadium Solutions', 'Stadium Digital Twin', 'Command & Control Centre', 'Asset & Academy Management System']],
+        ['People & governance', ['Volunteer Management System', 'Governance, Financial & Administration System']]]],
+      ['MaxSapient', 'Aviation & manufacturing AI', [
+        ['Airside & cargo', ['AeroTurn 360', 'ULD-IMS', 'CBOS']], ['Airport operations', ['CurbFlow AI', 'Total Airport Management', 'AODB']]]],
+      ['Metafusion', 'Vision AI · fuseNETS', [
+        ['Platform & transportation', ['fuseNETS', 'Highways (ITMS)', 'Metro & Railways', 'Aviation', 'Ports']],
+        ['Digital cities & buildings', ['Smart & Safe City', 'Intelligent Traffic (ITMS)', 'Intelligent Banking', 'Smart Campuses', 'Smart Retail', 'IT Parks', 'Healthcare', 'Prisons']],
+        ['Critical infrastructure & Industry 4.0', ['Defence', 'Power & Energy', 'Mining', 'Connected Manufacturing', 'Warehouse & Logistics']]]],
+      ['AndPayments', 'Payments & fintech', [
+        ['Payment products', ['PPI', 'AndBite', 'AndBiz', 'AndPay']], ['Intelligence & compliance', ['APAAR', 'AndGRC']]]]
+    ];
+    const cos = C.map((c, i) => { const groups = c[2].map((g) => ({ h: g[0], items: g[1] })); return { code: 'N-0' + (i + 1), name: c[0], focus: c[1], groups, count: groups.reduce((a, g) => a + g.items.length, 0) }; });
+    const total = cos.reduce((a, c) => a + c.count, 0);
+    const sectors = [
+      ['S-01', 'Sports & Stadiums', 'Kridanex'], ['S-02', 'Aviation & Cargo', 'MaxSapient'], ['S-03', 'Smart Cities & Mobility', 'Amnex · Metafusion · ImmensysTech'], ['S-04', 'Payments & Fintech', 'AndPayments'],
+      ['S-05', 'Utilities & EV Charging', 'ImmensysTech'], ['S-06', 'Agriculture & Food', 'Amnex'], ['S-07', 'Logistics & Ports', 'Amnex · MaxSapient · Metafusion'], ['S-08', 'Security & Critical Infrastructure', 'Metafusion']
+    ].map((s) => ({ code: s[0], t: s[1], co: s[2] }));
+    const steps = [
+      ['P-01', 'Discover', 'Research the problem, the data and the people behind it.'], ['P-02', 'Design', 'Architect systems and experiences around real outcomes.'],
+      ['P-03', 'Build', 'Engineer with the right group company and technology.'], ['P-04', 'Deploy', 'Integrate, secure and launch across your operations.'], ['P-05', 'Evolve', 'Monitor, learn and keep improving the intelligence.']
+    ].map((s) => ({ n: s[0], t: s[1], d: s[2] }));
+    const specs = [{ k: 'Group companies', v: '06' }, { k: 'Solutions & products', v: String(total) }, { k: 'Core capabilities', v: '08' }];
+    return { setCanvas: this.setCanvas, setOverlay: this.setOverlay, caps, cos, total, sectors, steps, specs };
+  }
+}
+
+DCRuntime.mount(Component, {});
+</script>
+</body>
+</html>

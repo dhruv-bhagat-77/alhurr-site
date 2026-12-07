@@ -6,6 +6,7 @@
 <title>Alhurr Intelligent Systems — Home (Aqua)</title>
 <meta name="description" content="Alhurr Intelligent Systems — AI research, software design and six specialist group companies, from Abu Dhabi.">
 <link rel="icon" type="image/png" href="../assets/mark.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
@@ -31,11 +32,7 @@ a{color:#6200EE;text-decoration:none}a:hover{color:#3D0099}
 .ind{transition:transform .4s,box-shadow .4s}.ind:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(15,21,59,.12)}
 .btn{position:relative;overflow:hidden;transition:transform .3s}.btn:hover{transform:translateY(-3px)}.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-120%)}.btn:hover::after{animation:aq-sweep .8s}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
-@media (max-width:820px){.h1{font-size:46px!important}.h2{font-size:34px!important}.row .sl{grid-template-rows:1fr}}
-/* responsive */
-@media (max-width:960px){[id]{scroll-margin-top:140px}.nav-links{display:flex!important;order:3;flex:1 0 100%;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;font-size:14px!important;margin-top:-4px}.nav-links::-webkit-scrollbar{display:none}.nav-links>a{flex:none}.nav-links{gap:6px!important}.nav-links>a{padding:8px 14px!important;font-size:14px!important}.nav-links{justify-content:space-between}}
-@media (hover:none){.flip{height:auto!important}.fi{transform:none!important;height:auto}.flip .face{display:none}.flip .face.back{display:flex;position:relative;inset:auto;transform:none;gap:18px;min-height:200px}.fliphint{display:none}}
-@media (max-width:480px){.h1{font-size:38px!important}.h2{font-size:28px!important}}
+@media (max-width:820px){.nav-links{display:none!important}.h1{font-size:46px!important}.h2{font-size:34px!important}.row .sl{grid-template-rows:1fr}}
 </style>
 </head>
 <body>
@@ -105,7 +102,7 @@ a{color:#6200EE;text-decoration:none}a:hover{color:#3D0099}
 </div>
 </sc-for>
 </div>
-<p class="rv fliphint" style="margin:22px 0 0;font-size:14px;color:#4A5079">Hover a card to turn it over.</p>
+<p class="rv" style="margin:22px 0 0;font-size:14px;color:#4A5079">Hover a card to turn it over.</p>
 </div>
 </section>
 
@@ -241,7 +238,7 @@ class Component extends DCLogic {
   stopNet() { cancelAnimationFrame(this.raf); if (this.onMove) window.removeEventListener('pointermove', this.onMove); }
   startNet() {
     const cv = this.cv, ctx = cv.getContext('2d');
-    const names = ['Amnex', 'Metafusion', 'ImmensysTech', 'Kridanex', 'MaxSapient', 'AndPayments'];
+    const names = ['Amnex', 'ImmensysTech', 'Kridanex', 'MaxSapient', 'Metafusion', 'AndPayments'];
     const nodes = [{ p: [0, 0, 0], kind: 0 }], edges = [];
     names.forEach((nm, i) => {
       const a = i / names.length * 6.283 + 0.4, e = (i % 2 ? 0.35 : -0.3);
@@ -318,12 +315,6 @@ class Component extends DCLogic {
           { h: 'Mobility & smart city', items: ['Locomate (AVLS, DMS, PIS, P&S, IMS)', 'Syncnex · Rapidgo · XUP · Elbtros', 'Outline · Spectator · IION', 'Ecokeeper · Spotlock'] },
           { h: 'Agriculture & logistics', items: ['Agrogate · Agrogate Finance', 'Croptrack · Farmlive · Recloud', 'Nirikshak · Eargo · Veintex · Trackous', 'Portvein · Samarth · Dairynex'] }
         ] },
-      { name: 'Metafusion', focus: 'Vision AI for critical environments', site: 'nextmetalabs.com', url: 'https://nextmetalabs.com/',
-        about: 'Home of fuseNETS, where vision models are researched, built and deployed.',
-        groups: [
-          { h: 'Transport & cities', items: ['Highways (ITMS) · Metro & Railways', 'Aviation · Ports', 'Smart & Safe City · Intelligent Traffic'] },
-          { h: 'Buildings & industry', items: ['Banking · Campuses · Retail · IT Parks', 'Healthcare · Prisons', 'Defence · Power & Energy · Mining', 'Connected Manufacturing · Warehousing'] }
-        ] },
       { name: 'ImmensysTech', focus: 'Industrial-grade hardware for utilities, mobility and cities', site: 'immensystech.com', url: '',
         about: 'Engineered for real-world impact: industrial-grade devices for utilities, mobility, edge intelligence, urban infrastructure and customer interaction, built for places where operations never stop.',
         groups: [
@@ -341,6 +332,12 @@ class Component extends DCLogic {
         groups: [
           { h: 'Airside & cargo', items: ['AeroTurn 360', 'ULD-IMS', 'CBOS'] },
           { h: 'Airport operations', items: ['CurbFlow AI', 'Total Airport Management', 'AODB'] }
+        ] },
+      { name: 'Metafusion', focus: 'Vision AI for critical environments', site: 'nextmetalabs.com', url: 'https://nextmetalabs.com/',
+        about: 'Home of fuseNETS, where vision models are researched, built and deployed.',
+        groups: [
+          { h: 'Transport & cities', items: ['Highways (ITMS) · Metro & Railways', 'Aviation · Ports', 'Smart & Safe City · Intelligent Traffic'] },
+          { h: 'Buildings & industry', items: ['Banking · Campuses · Retail · IT Parks', 'Healthcare · Prisons', 'Defence · Power & Energy · Mining', 'Connected Manufacturing · Warehousing'] }
         ] },
       { name: 'AndPayments', focus: 'Payment instruments, infrastructure and compliance', site: 'andpayments.com', url: '',
         about: 'Connecting every payment possibility: payment instruments, infrastructure, intelligence and compliance solutions that help businesses build, connect and scale financial products.',

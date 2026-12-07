@@ -6,6 +6,7 @@
 <title>Alhurr Intelligent Systems — Home (Light)</title>
 <meta name="description" content="Alhurr Intelligent Systems — AI research, software design and six specialist group companies, from Abu Dhabi.">
 <link rel="icon" type="image/png" href="../assets/mark.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;700;800&amp;display=swap" rel="stylesheet">
 <style>
@@ -30,11 +31,7 @@ a{color:#6200EE;text-decoration:none}a:hover{color:#3D0099}
 .btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(98,0,238,.32)}
 .sol{transition:transform .3s}.sol:hover{transform:translateX(6px)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:820px){.h1{font-size:46px!important}.h2{font-size:34px!important}.caps{flex-direction:column!important;height:auto!important}.cap{flex:none!important;background:#0F153B!important;color:#fff!important}.cap .vt,.cap .wm{display:none}.cap .hz{opacity:1!important;transform:none!important;position:static!important;width:auto!important;margin-top:18px}.cap .bx{flex:none!important}}
-/* responsive */
-@media (max-width:960px){[id]{scroll-margin-top:140px}.nav-links{display:flex!important;order:3;flex:1 0 100%;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;font-size:14px!important;margin-top:-4px}.nav-links::-webkit-scrollbar{display:none}.nav-links>a{flex:none}.nav-links{gap:24px!important}}
-@media (max-width:820px){.stack{padding:28px 22px!important;border-radius:26px!important;min-height:0!important}.stack h3{font-size:clamp(30px,9vw,44px)!important;overflow-wrap:anywhere}}
-@media (max-width:480px){.h1{font-size:38px!important}.h2{font-size:28px!important}}
+@media (max-width:820px){.nav-links{display:none!important}.h1{font-size:46px!important}.h2{font-size:34px!important}.caps{flex-direction:column!important;height:auto!important}.cap{flex:none!important;background:#0F153B!important;color:#fff!important}.cap .vt,.cap .wm{display:none}.cap .hz{opacity:1!important;transform:none!important;position:static!important;width:auto!important;margin-top:18px}.cap .bx{flex:none!important}}
 </style>
 </head>
 <body>
@@ -317,13 +314,6 @@ class Component extends DCLogic {
           { h: 'Agriculture', items: ['Agrogate · Agrogate Finance', 'Croptrack · Farmlive', 'Recloud'] },
           { h: 'Resource & logistics', items: ['Nirikshak · Eargo · Veintex', 'Trackous · Portvein', 'Samarth · Dairynex'] }
         ] },
-      { name: 'Metafusion', focus: 'Vision AI', site: 'nextmetalabs.com', url: 'https://nextmetalabs.com/',
-        about: 'Home of fuseNETS, where vision models are researched, built and deployed across transport, cities, buildings and industry.',
-        groups: [
-          { h: 'Transportation', items: ['Highways (ITMS)', 'Metro & Railways', 'Aviation · Ports'] },
-          { h: 'Cities & buildings', items: ['Smart & Safe City', 'Intelligent Traffic', 'Banking · Campuses · Retail', 'IT Parks · Healthcare · Prisons'] },
-          { h: 'Infrastructure & Industry 4.0', items: ['Defence · Power & Energy · Mining', 'Connected Manufacturing', 'Warehouse & Logistics'] }
-        ] },
       { name: 'ImmensysTech', focus: 'Industrial-grade hardware', site: 'immensystech.com', url: '',
         about: 'Engineered for real-world impact: industrial-grade devices for utilities, mobility, edge intelligence, urban infrastructure and customer interaction, built for places where operations never stop.',
         groups: [
@@ -343,6 +333,13 @@ class Component extends DCLogic {
         groups: [
           { h: 'Airside & cargo', items: ['AeroTurn 360', 'ULD-IMS', 'CBOS'] },
           { h: 'Airport operations', items: ['CurbFlow AI', 'Total Airport Management', 'AODB'] }
+        ] },
+      { name: 'Metafusion', focus: 'Vision AI', site: 'nextmetalabs.com', url: 'https://nextmetalabs.com/',
+        about: 'Home of fuseNETS, where vision models are researched, built and deployed across transport, cities, buildings and industry.',
+        groups: [
+          { h: 'Transportation', items: ['Highways (ITMS)', 'Metro & Railways', 'Aviation · Ports'] },
+          { h: 'Cities & buildings', items: ['Smart & Safe City', 'Intelligent Traffic', 'Banking · Campuses · Retail', 'IT Parks · Healthcare · Prisons'] },
+          { h: 'Infrastructure & Industry 4.0', items: ['Defence · Power & Energy · Mining', 'Connected Manufacturing', 'Warehouse & Logistics'] }
         ] },
       { name: 'AndPayments', focus: 'Payments & fintech', site: 'andpayments.com', url: '',
         about: 'Connecting every payment possibility: payment instruments, infrastructure, intelligence and compliance solutions that help businesses build, connect and scale financial products.',
