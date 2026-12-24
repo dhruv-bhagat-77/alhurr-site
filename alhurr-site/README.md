@@ -5,6 +5,7 @@ Static site, no build step. Each design lives in its own folder:
 | Path | Design |
 |---|---|
 | /dark/ | Dark — Midnight navy with a 3D point-globe hero, orbit ring and company tabs. |
+| /darkplus/ | Dark Plus — The Dark design with the Light design's hover-to-unfold capabilities and stacking company cards. |
 | /light/ | Light — Lavender-white with rolling 3D dunes, unfolding capability panels and stacking company cards. |
 | /aqua/ | Aqua — Gulf Aqua hero with a live 3D company network, flip cards and expanding rows. |
 | /showcase/ | Showcase — Electric Violet with a 3D cube, full solutions explorer and 3D layer stack. |
